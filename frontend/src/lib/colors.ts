@@ -32,11 +32,11 @@ export interface BusClassStyle {
 }
 
 export const BUS_CLASS_STYLE: Record<BusClass | 'stale', BusClassStyle> = {
-  spare: { label: 'Depot spare', color: '#14B8A6', badge: 'Spare' },
-  finishing: { label: 'Finishing trip', color: '#38BDF8', badge: 'Fin' },
-  light: { label: 'Light route', color: '#818CF8', badge: 'Light' },
-  busy: { label: 'Busy (protected)', color: '#9CA3AF', badge: 'Busy' },
-  stale: { label: 'Stale GPS', color: '#6B7280', badge: '⚠ Stale' },
+  spare: { label: 'Depot spare', color: '#14B8A6', badge: 'SP' },
+  finishing: { label: 'Finishing trip', color: '#38BDF8', badge: 'FN' },
+  light: { label: 'Light route', color: '#818CF8', badge: 'LT' },
+  busy: { label: 'Busy (protected)', color: '#9CA3AF', badge: 'LCK' },
+  stale: { label: 'Stale GPS', color: '#6B7280', badge: 'STL' },
 };
 
 const CORRIDOR_PALETTE: Record<string, string> = {

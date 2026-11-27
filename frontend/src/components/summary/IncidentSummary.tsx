@@ -25,7 +25,7 @@ export function IncidentSummary() {
 
   return (
     <>
-      <div className="space-y-1 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+      <div className="space-y-1 rounded-md border border-emerald-500/30 bg-emerald-500/[0.07] p-3.5">
         <div className="flex items-center gap-2 text-sm font-semibold text-emerald-400">
           <CircleCheck className="h-4 w-4" />
           <span>Incident {summary.incident_id} resolved</span>
@@ -43,7 +43,7 @@ export function IncidentSummary() {
         <Stat
           label="Time to approved plan"
           value={`${summary.time_to_plan_min} min`}
-          tone="text-cyan-400"
+          tone="text-blue-400"
         />
         <Stat
           label="Busy routes affected"
@@ -76,7 +76,7 @@ export function IncidentSummary() {
 
       <section className="space-y-1.5">
         <h3 className="section-label">Total stranded over the incident</h3>
-        <div className="rounded-lg border border-line bg-base p-2">
+        <div className="rounded-md border border-line bg-base p-2">
           <LazyStrandedChart points={history} approvedAt={approvedAt} restoredAt={restoredAt} />
         </div>
         <details className="text-xs">
@@ -121,14 +121,11 @@ export function IncidentSummaryFooter() {
     <div className="grid grid-cols-2 gap-2">
       <button
         onClick={exportReport}
-        className="flex h-10 items-center justify-center gap-1.5 rounded-md border border-line text-xs font-medium text-pri hover:border-cyan-500/50"
+        className="btn-matte flex h-10 items-center justify-center gap-1.5"
       >
         <Download className="h-3.5 w-3.5" /> Export JSON
       </button>
-      <button
-        onClick={closeIncident}
-        className="h-10 rounded-md bg-emerald-600 text-xs font-semibold text-white hover:bg-emerald-500"
-      >
+      <button onClick={closeIncident} className="btn-approve h-10 text-xs">
         Close incident
       </button>
     </div>
@@ -145,8 +142,8 @@ function Stat({
   tone?: string;
 }) {
   return (
-    <div className="rounded-lg border border-line bg-base p-3">
-      <div className="text-sec">{label}</div>
+    <div className="rounded-[5px] border border-line bg-elevated px-3 py-2.5">
+      <div className="section-label">{label}</div>
       <div className={clsx('text-lg font-semibold tabular-nums', tone)}>{value}</div>
     </div>
   );

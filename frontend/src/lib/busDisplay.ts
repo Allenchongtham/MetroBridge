@@ -12,7 +12,7 @@ export interface BusDisplay {
 
 export const STALE_DISPLAY: BusDisplay = {
   color: STALE_COLOR,
-  badge: '⚠ Stale',
+  badge: 'STL',
   label: 'Stale GPS',
   stale: true,
 };

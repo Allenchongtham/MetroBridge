@@ -23,8 +23,10 @@ export function IncidentPanel() {
     <>
       <div
         className={clsx(
-          'space-y-3 rounded-xl border p-4',
-          suspended ? 'border-red-500/40 bg-red-500/10' : 'border-amber-500/40 bg-amber-500/10',
+          'space-y-3 rounded-md border p-3.5',
+          suspended
+            ? 'border-red-500/40 bg-red-500/[0.07]'
+            : 'border-amber-500/40 bg-amber-500/[0.07]',
         )}
       >
         <div
@@ -75,8 +77,8 @@ export function IncidentPanel() {
       <DecisionCard decision={incident.decision} />
 
       {replanning && (
-        <div className="flex items-center gap-2 rounded-lg border border-line bg-base p-3 text-xs text-sec">
-          <LoaderCircle className="h-4 w-4 animate-spin text-cyan-400" />
+        <div className="flex items-center gap-2 rounded-md border border-line bg-base p-3 text-xs text-sec">
+          <LoaderCircle className="h-4 w-4 animate-spin text-blue-400" />
           Plan rejected. Condense is preparing a revised plan…
         </div>
       )}

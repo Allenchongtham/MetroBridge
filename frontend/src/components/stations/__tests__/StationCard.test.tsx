@@ -27,9 +27,10 @@ describe('StationCard', () => {
     expect(screen.getByText('~2,400')).toBeInTheDocument();
     expect(screen.getByText('+120/min')).toBeInTheDocument();
     expect(screen.getByText('Critical')).toBeInTheDocument();
-    expect(screen.getByText(/Inside suspended section/)).toBeInTheDocument();
-    expect(screen.getByText('→ Whitefield 40% · KR Puram 25%')).toBeInTheDocument();
-    expect(screen.getByText('No buses assigned')).toBeInTheDocument();
+    expect(screen.getByText(/Suspended section/)).toBeInTheDocument();
+    expect(screen.getByText('/ 2,800')).toBeInTheDocument();
+    expect(screen.getByText('Whitefield 40% · KR Puram 25%')).toBeInTheDocument();
+    expect(screen.getByText('No bus')).toBeInTheDocument();
   });
 
   it('selects the station on click', async () => {

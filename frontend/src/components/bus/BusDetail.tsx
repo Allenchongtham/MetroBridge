@@ -11,7 +11,7 @@ import { useControlRoomStore } from '@/store/controlRoomStore';
 import { isBusStale } from '@/store/selectors';
 
 const VERDICT = {
-  chosen: { title: 'Why it was chosen', tone: 'border-emerald-500/30 bg-emerald-500/10' },
+  chosen: { title: 'Why it was chosen', tone: 'border-emerald-500/30 bg-emerald-500/[0.07]' },
   not_chosen: { title: 'Why it was not chosen', tone: 'border-line bg-base' },
   not_in_plan: { title: 'Bus pool assessment', tone: 'border-line bg-base' },
 };
@@ -60,7 +60,7 @@ export function BusDetail({ busId }: { busId: string }) {
       {stale && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 p-2.5 text-xs text-amber-300"
+          className="flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-500/[0.07] p-2.5 text-xs text-amber-300"
         >
           <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
           <span>
@@ -96,7 +96,7 @@ export function BusDetail({ busId }: { busId: string }) {
         />
       </div>
 
-      <section className={clsx('space-y-1.5 rounded-lg border p-3', VERDICT[verdict].tone)}>
+      <section className={clsx('space-y-1.5 rounded-md border p-3', VERDICT[verdict].tone)}>
         <h4 className="section-label">{VERDICT[verdict].title}</h4>
         {reasons.length ? (
           <div className="flex flex-wrap gap-1.5">
@@ -122,14 +122,14 @@ export function BusDetail({ busId }: { busId: string }) {
                 className="flex justify-between rounded border border-line bg-base px-2.5 py-1"
               >
                 <span className="text-pri">{stationName(id)}</span>
-                <span className="font-mono text-cyan-400">{eta} min</span>
+                <span className="font-mono text-blue-400">{eta} min</span>
               </div>
             ))}
           </div>
         </section>
       )}
 
-      <div className="flex items-center gap-2 rounded-lg border border-line bg-base p-2.5 text-xs">
+      <div className="flex items-center gap-2 rounded-md border border-line bg-base p-2.5 text-xs">
         <SatelliteDish className={clsx('h-4 w-4', stale ? 'text-amber-400' : 'text-emerald-400')} />
         <span className="text-sec">
           GPS {stale ? 'stale' : 'fresh'} · last fix {formatAge(gpsTs, now)}
@@ -167,7 +167,7 @@ function Fact({
   warn?: boolean;
 }) {
   return (
-    <div className="rounded-lg border border-line bg-base p-2.5">
+    <div className="rounded-md border border-line bg-base p-2.5">
       <div className="text-mut">{label}</div>
       <div className="flex items-center gap-1.5 font-medium text-pri">
         {dot && <span className="h-2 w-2 rounded-full" style={{ background: dot }} />}

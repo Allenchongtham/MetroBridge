@@ -48,7 +48,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
         </div>
         <button
           onClick={() => this.setState({ error: null })}
-          className="mt-1 flex items-center gap-1.5 rounded-md border border-line bg-elevated px-3 py-1.5 text-xs font-medium text-pri hover:border-cyan-500/50"
+          className="mt-1 flex items-center gap-1.5 rounded-md border border-line bg-elevated px-3 py-1.5 text-xs font-medium text-pri hover:border-blue-500/50"
         >
           <RotateCcw className="h-3.5 w-3.5" aria-hidden /> Retry
         </button>

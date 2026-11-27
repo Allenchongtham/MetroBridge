@@ -52,8 +52,8 @@ export function RejectedBusList({ plan }: { plan: PlanState }) {
               <div
                 key={busId}
                 className={clsx(
-                  'flex items-center justify-between gap-2 rounded-lg border border-dashed bg-base/40 p-2 text-xs',
-                  changed.has(busId) ? 'border-cyan-500/60' : 'border-line',
+                  'flex items-center justify-between gap-2 rounded-md border border-dashed bg-base/40 p-2 text-xs',
+                  changed.has(busId) ? 'border-blue-500/60' : 'border-line',
                 )}
               >
                 <button onClick={() => selectBus(busId)} className="min-w-0 text-left">

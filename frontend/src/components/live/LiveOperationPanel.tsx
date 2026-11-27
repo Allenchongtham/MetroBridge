@@ -23,7 +23,7 @@ export function LiveOperationPanel() {
 
   return (
     <>
-      <div className="flex items-start gap-2.5 rounded-lg border border-blue-500/30 bg-blue-500/10 p-3 text-xs">
+      <div className="flex items-start gap-2.5 rounded-md border border-blue-500/30 bg-blue-500/[0.07] p-3 text-xs">
         <Radio className="mt-0.5 h-4 w-4 shrink-0 text-blue-400" />
         <div className="min-w-0">
           <div className="font-semibold text-pri">
@@ -49,7 +49,7 @@ export function LiveOperationFooter() {
   return (
     <button
       onClick={() => triggerDemo('restore_metro')}
-      className="h-10 w-full rounded-md border border-emerald-500/50 bg-emerald-600/20 text-xs font-semibold text-emerald-300 hover:bg-emerald-600/30"
+      className="btn-approve h-10 w-full text-xs"
       title="Demo control: simulate the metro coming back"
     >
       Simulate metro restored → recovery

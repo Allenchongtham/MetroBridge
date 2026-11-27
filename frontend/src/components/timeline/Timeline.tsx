@@ -29,7 +29,7 @@ const KIND_ICON: Record<TimelineKind, LucideIcon> = {
 };
 
 const TONE_CLASS: Record<TimelineEvent['tone'], string> = {
-  info: 'text-cyan-400',
+  info: 'text-blue-400',
   success: 'text-emerald-400',
   warning: 'text-amber-400',
   critical: 'text-red-400',
@@ -63,17 +63,21 @@ export function Timeline() {
 
   return (
     <div className="flex h-full flex-col gap-2">
-      <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filter timeline">
+      <div
+        className="flex w-fit flex-wrap items-center gap-0.5 rounded-[5px] border border-line bg-base p-0.5"
+        role="group"
+        aria-label="Filter timeline"
+      >
         {FILTERS.map((f) => (
           <button
             key={f.id}
             onClick={() => setFilter(f.id)}
             aria-pressed={filter === f.id}
             className={clsx(
-              'rounded-full border px-2.5 py-0.5 text-[11px] font-medium',
+              'rounded-[4px] border px-2.5 py-0.5 text-[11px] font-medium',
               filter === f.id
-                ? 'border-cyan-500/60 bg-cyan-500/15 text-cyan-300'
-                : 'border-line text-sec hover:text-pri',
+                ? 'border-line-strong bg-elevated text-pri'
+                : 'border-transparent text-sec hover:text-pri',
             )}
           >
             {f.label} <span className="font-mono text-mut">{counts[f.id] ?? 0}</span>
@@ -82,7 +86,7 @@ export function Timeline() {
       </div>
       <ol className="min-h-0 flex-1 overflow-auto" aria-label="Timeline events">
         {shown.length === 0 && (
-          <li className="p-4 text-center text-xs text-mut">
+          <li className="p-3.5 text-center text-xs text-mut">
             {events.length === 0 ? 'Nothing has happened yet.' : 'No events of this type.'}
           </li>
         )}
@@ -99,7 +103,7 @@ export function Timeline() {
               {onClick ? (
                 <button
                   onClick={onClick}
-                  className="flex min-h-8 w-full items-center gap-2.5 px-2 text-left text-xs text-pri hover:text-cyan-400"
+                  className="flex min-h-8 w-full items-center gap-2.5 px-2 text-left text-xs text-pri hover:text-blue-400"
                 >
                   <EventBody event={e} />
                 </button>

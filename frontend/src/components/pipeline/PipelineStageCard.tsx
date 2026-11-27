@@ -30,8 +30,8 @@ export const PipelineStageCard = memo(function PipelineStageCard({
       title={stage.description}
       data-testid={`stage-${stage.id}`}
       className={clsx(
-        'relative w-44 shrink-0 space-y-1 overflow-hidden rounded-lg border bg-elevated p-2.5 text-left transition-colors hover:border-cyan-400',
-        activity === 'active' ? 'border-line' : 'border-line opacity-80',
+        'relative w-40 shrink-0 space-y-1 overflow-hidden rounded-[5px] border border-line-strong bg-elevated px-2.5 py-2 text-left transition-colors hover:bg-hover',
+        activity !== 'active' && 'opacity-80',
       )}
     >
       {/* Re-keyed on every new output so the flash replays. */}
@@ -43,18 +43,23 @@ export const PipelineStageCard = memo(function PipelineStageCard({
       )}
       <div className="flex items-center justify-between gap-1">
         <span className="truncate text-xs font-semibold text-pri">
-          <span className="mr-1 font-mono text-[10px] text-mut">{index + 1}</span>
+          <span className="sr-only">Stage {index + 1}: </span>
           {stage.label}
         </span>
-        <span className={clsx('h-2 w-2 shrink-0 rounded-full', style.dot)} title={style.label} />
+        <span
+          className={clsx('h-1.5 w-1.5 shrink-0 rounded-full', style.dot)}
+          title={style.label}
+        />
         <span className="sr-only">({style.label}, open inspector)</span>
       </div>
-      <div className="font-mono text-[11px] tabular-nums text-cyan-400">
+      <div className="font-mono text-[11px] tabular-nums text-sec">
         {formatRate(stats?.in_per_s ?? 0)} in/s → {formatRate(stats?.out_per_s ?? 0)} out/s
       </div>
-      <div className="truncate font-mono text-[10px] text-mut" title={stage.outputs.join(', ')}>
-        {hasOutput ? `last out ${formatClock(stats!.last_event_ts)}` : style.label.toLowerCase()} ·{' '}
-        {stage.outputs.length === 1 ? stage.outputs[0] : `${stage.outputs.length} topics`}
+      <div className="flex justify-between gap-2 font-mono text-[10px] text-mut">
+        <span className="truncate">{stage.id}</span>
+        <span className="shrink-0" title={stage.outputs.join(', ')}>
+          {hasOutput ? formatClock(stats!.last_event_ts, false) : style.label.toLowerCase()}
+        </span>
       </div>
     </button>
   );

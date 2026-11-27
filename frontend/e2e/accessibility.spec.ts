@@ -19,11 +19,11 @@ const STATES: { name: string; open: (page: Page) => Promise<void> }[] = [
   { name: 'idle', open: async (p) => p.getByRole('button', { name: 'Idle', exact: true }).click() },
   {
     name: 'plan review',
-    open: async (p) => p.getByRole('button', { name: 'Plan review', exact: true }).click(),
+    open: async (p) => p.getByRole('button', { name: 'Plan', exact: true }).click(),
   },
   {
     name: 'live',
-    open: async (p) => p.getByRole('button', { name: 'Live + rebalance', exact: true }).click(),
+    open: async (p) => p.getByRole('button', { name: 'Live', exact: true }).click(),
   },
   {
     name: 'summary',
@@ -47,10 +47,10 @@ for (const theme of ['dark', 'light'] as const) {
 test('no WCAG AA violations in dialogs and drawers', async ({ page }) => {
   await page.goto('/');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.getByRole('button', { name: 'Live + rebalance', exact: true }).click();
+  await page.getByRole('button', { name: 'Live', exact: true }).click();
   await page.waitForTimeout(1500);
   for (const open of [
-    () => page.getByLabel('Open passenger info preview').click(),
+    () => page.getByLabel('Open Passenger Display preview').click(),
     () => page.getByLabel('Open scenario and demo controls').click(),
     () => page.getByTestId('stage-deployment_plan').click(),
   ]) {

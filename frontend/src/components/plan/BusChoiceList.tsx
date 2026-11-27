@@ -24,7 +24,7 @@ export function BusChoiceList({ plan }: { plan: PlanState }) {
       <div className="flex items-center justify-between">
         <h3 className="section-label">B. Buses chosen ({total})</h3>
         {editing && (
-          <span className="text-[11px] font-medium text-cyan-400">
+          <span className="text-[11px] font-medium text-blue-400">
             Edit mode: reassign corridors
           </span>
         )}
@@ -33,7 +33,7 @@ export function BusChoiceList({ plan }: { plan: PlanState }) {
         {groups.map(({ corridorId, busIds }) => (
           <div
             key={corridorId}
-            className="space-y-1.5 rounded-lg border border-line bg-base/50 p-2"
+            className="space-y-1.5 rounded-md border border-line bg-base/50 p-2"
           >
             <div
               className="flex items-center gap-1.5 text-[11px] font-semibold"
@@ -55,14 +55,14 @@ export function BusChoiceList({ plan }: { plan: PlanState }) {
                   key={busId}
                   className={clsx(
                     'flex items-center justify-between gap-2 rounded border bg-panel px-2 py-1.5 text-xs',
-                    changed.has(busId) || edited ? 'border-cyan-500/60' : 'border-line',
+                    changed.has(busId) || edited ? 'border-blue-500/60' : 'border-line',
                   )}
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={() => selectBus(busId)}
-                        className="font-mono font-semibold text-pri hover:text-cyan-400"
+                        className="font-mono font-semibold text-pri hover:text-blue-400"
                       >
                         {busId}
                       </button>
@@ -70,7 +70,7 @@ export function BusChoiceList({ plan }: { plan: PlanState }) {
                         {bus?.route ?? bus?.depot ?? ''}
                       </span>
                       {edited && (
-                        <span className="text-[10px] font-medium text-cyan-400">edited</span>
+                        <span className="text-[10px] font-medium text-blue-400">edited</span>
                       )}
                     </div>
                     <div className="flex flex-wrap gap-x-2 truncate">
@@ -96,7 +96,7 @@ export function BusChoiceList({ plan }: { plan: PlanState }) {
                       <option value={REMOVE_OPTION}>Remove</option>
                     </select>
                   ) : (
-                    <span className="shrink-0 font-mono text-[11px] text-cyan-400">
+                    <span className="shrink-0 font-mono text-[11px] text-blue-400">
                       {a ? `ETA ${a.eta_min}m` : '—'}
                     </span>
                   )}

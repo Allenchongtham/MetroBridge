@@ -8,7 +8,7 @@ test('stays responsive with 140+ buses updating every second', async ({ page }) 
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('/?loadtest=120');
-  await page.getByRole('button', { name: 'Live + rebalance', exact: true }).click();
+  await page.getByRole('button', { name: 'Live', exact: true }).click();
 
   await expect
     .poll(() => page.locator('.leaflet-marker-pane .bus-marker').count(), { timeout: 15_000 })

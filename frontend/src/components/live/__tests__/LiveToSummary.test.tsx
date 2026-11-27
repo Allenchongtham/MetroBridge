@@ -109,7 +109,7 @@ describe('live operation → recovery → summary', () => {
     expect(Math.max(...s.totalHistory.map((p) => p.waiting))).toBeGreaterThan(3000);
   });
 
-  it('"Live + rebalance" lands with a rebalance suggestion waiting', () => {
+  it('"Live" quick button lands with a rebalance suggestion waiting', () => {
     useControlRoomStore.setState(createInitialState());
     const stream = new MockStream({ useTimer: false, speed: 60, scenarioId: 'main_disruption' });
     unbind = bindStream(

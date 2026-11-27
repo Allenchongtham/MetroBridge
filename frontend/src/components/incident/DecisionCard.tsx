@@ -11,7 +11,7 @@ const DECISION_STYLE = {
   },
   standby: {
     badge: '◐ STANDBY',
-    badgeClass: 'border-amber-500/40 bg-amber-500/15 text-amber-400',
+    badgeClass: 'border-amber-500/40 bg-amber-500/[0.07] text-amber-400',
     summary: 'Buses held on standby while the situation is re-assessed.',
   },
   none: {
@@ -29,8 +29,8 @@ interface DecisionCardProps {
 export function DecisionCard({ decision }: DecisionCardProps) {
   if (!decision) {
     return (
-      <div className="card-elevated flex items-center gap-2.5 rounded-xl border border-line p-4 text-xs text-sec">
-        <LoaderCircle className="h-4 w-4 animate-spin text-cyan-400" />
+      <div className="bg-elevated flex items-center gap-2.5 rounded-md border border-line p-3.5 text-xs text-sec">
+        <LoaderCircle className="h-4 w-4 animate-spin text-blue-400" />
         Assessing impact: estimating stranded people and expected duration…
       </div>
     );
@@ -38,7 +38,7 @@ export function DecisionCard({ decision }: DecisionCardProps) {
   const style = DECISION_STYLE[decision.decision];
   return (
     <div
-      className="card-elevated space-y-3 rounded-xl border border-line p-4"
+      className="bg-elevated space-y-3 rounded-md border border-line p-3.5"
       data-testid="decision-card"
     >
       <div className="flex items-center justify-between gap-2">

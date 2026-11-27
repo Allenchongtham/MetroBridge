@@ -13,13 +13,13 @@ export function busIcon(
   const key = `${color}|${badge}|${stale}|${selected}|${compact}`;
   let icon = busIconCache.get(key);
   if (!icon && compact) {
-    const size = selected ? 14 : 10;
+    const size = selected ? 12 : 9;
     const border = stale
       ? '2px dashed #9CA3AF'
       : `2px solid ${selected ? '#FFFFFF' : 'var(--map-marker-outline)'}`;
     icon = L.divIcon({
       className: 'map-div-icon bus-marker',
-      html: `<div style="width:${size}px;height:${size}px;border-radius:3px;background:${stale ? '#374151' : color};border:${border};box-shadow:0 1px 3px rgba(0,0,0,.5);"></div>`,
+      html: `<div style="width:${size}px;height:${size}px;border-radius:2px;background:${stale ? '#374151' : color};border:${border};box-shadow:0 1px 2px rgba(0,0,0,.5);"></div>`,
       iconSize: [size, size],
       iconAnchor: [size / 2, size / 2],
     });
@@ -31,9 +31,9 @@ export function busIcon(
       : `2px solid ${selected ? '#FFFFFF' : 'var(--map-marker-outline)'}`;
     icon = L.divIcon({
       className: 'map-div-icon bus-marker',
-      html: `<div style="display:inline-flex;align-items:center;justify-content:center;padding:1px 5px;border-radius:999px;background:${stale ? '#374151' : color};color:${stale ? '#E5E7EB' : '#0F1419'};border:${border};font:700 9px Inter,sans-serif;white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.45);${selected ? 'transform:scale(1.25);' : ''}">${badge}</div>`,
-      iconSize: [40, 16],
-      iconAnchor: [20, 8],
+      html: `<div style="display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:14px;padding:0 3px;border-radius:3px;background:${stale ? '#374151' : color};color:${stale ? '#E5E7EB' : '#0C1017'};border:${border};font:700 9px 'JetBrains Mono',monospace;letter-spacing:.02em;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.45);${selected ? 'transform:scale(1.3);' : ''}">${badge}</div>`,
+      iconSize: [28, 14],
+      iconAnchor: [14, 7],
     });
     busIconCache.set(key, icon);
   }
@@ -47,7 +47,7 @@ export function depotIcon(label: string): L.DivIcon {
   if (!icon) {
     icon = L.divIcon({
       className: 'map-div-icon',
-      html: `<div style="padding:2px 6px;border-radius:4px;background:var(--bg-base);border:1px solid #06B6D4;color:#22D3EE;font:600 10px Inter,sans-serif;white-space:nowrap;">■ ${label}</div>`,
+      html: `<div style="padding:1px 5px;border-radius:3px;background:var(--bg-panel);border:1px solid var(--border-strong);color:var(--text-secondary);font:500 10px 'JetBrains Mono',monospace;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;">${label}</div>`,
       iconSize: undefined,
       iconAnchor: [40, 10],
     });

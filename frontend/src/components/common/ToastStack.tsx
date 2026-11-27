@@ -5,11 +5,12 @@ import { useEffect } from 'react';
 import { useControlRoomStore } from '@/store/controlRoomStore';
 import type { Toast } from '@/store/storeTypes';
 
+/** Left accent bar per tone; text stays in neutral ink. */
 const TONE = {
-  info: 'border-cyan-500/50 text-cyan-300',
-  success: 'border-emerald-500/50 text-emerald-300',
-  warning: 'border-amber-500/50 text-amber-300',
-  critical: 'border-red-500/50 text-red-300',
+  info: 'border-l-blue-500',
+  success: 'border-l-emerald-500',
+  warning: 'border-l-amber-500',
+  critical: 'border-l-red-500',
 } as const;
 
 const AUTO_DISMISS_MS = 6500;
@@ -37,14 +38,14 @@ function ToastCard({ toast }: { toast: Toast }) {
       exit={{ opacity: 0, x: 24 }}
       transition={{ duration: 0.2 }}
       className={clsx(
-        'card-elevated pointer-events-auto rounded-lg border p-3 shadow-xl backdrop-blur',
+        'pointer-events-auto rounded-[5px] border border-l-[3px] border-line-strong bg-panel px-3.5 py-2.5 shadow-[var(--panel-shadow)]',
         TONE[toast.tone],
         toast.target && 'cursor-pointer',
       )}
       onClick={toast.target ? open : undefined}
     >
       <div className="flex items-start justify-between gap-2">
-        <div className="text-xs font-semibold">{toast.title}</div>
+        <div className="text-[13px] font-semibold text-pri">{toast.title}</div>
         <button
           onClick={(e) => {
             e.stopPropagation();
@@ -56,18 +57,20 @@ function ToastCard({ toast }: { toast: Toast }) {
           <X className="h-3 w-3" />
         </button>
       </div>
-      {toast.description && <div className="mt-0.5 text-[11px] text-pri">{toast.description}</div>}
+      {toast.description && (
+        <div className="mt-0.5 text-xs leading-snug text-sec">{toast.description}</div>
+      )}
     </motion.div>
   );
 }
 
-/** Toasts at the top-right of the map; polite unless critical. */
+/** Toasts at the bottom-right of the map, newest at the bottom; polite unless critical. */
 export function ToastStack() {
   const toasts = useControlRoomStore((s) => s.toasts);
   const hasCritical = toasts.some((t) => t.tone === 'critical');
   return (
     <div
-      className="pointer-events-none absolute right-3 top-3 z-[500] w-80 max-w-[calc(100%-24px)] space-y-2"
+      className="pointer-events-none absolute bottom-7 right-3 z-[500] flex w-[300px] max-w-[calc(100%-24px)] flex-col-reverse gap-2"
       aria-live={hasCritical ? 'assertive' : 'polite'}
     >
       <AnimatePresence initial={false}>

@@ -28,7 +28,7 @@ export function CorridorProgress() {
         return (
           <div
             key={c.id}
-            className="space-y-2 rounded-lg border border-line bg-elevated p-3"
+            className="space-y-2 rounded-md border border-line bg-elevated p-3"
             data-testid={`corridor-${c.id}`}
           >
             <div className="flex items-center gap-2 text-xs font-semibold text-pri">
@@ -45,7 +45,7 @@ export function CorridorProgress() {
                 {c.enRoute} en route
                 {c.returning ? ` · ${c.returning} returning` : ''})
               </span>
-              <span className="font-mono text-cyan-400">
+              <span className="font-mono text-blue-400">
                 {c.nextEta !== undefined ? `Next ${c.nextEta}m` : '—'}
               </span>
             </div>
@@ -82,7 +82,7 @@ export function CorridorProgress() {
               <button
                 key={d.busId}
                 onClick={() => selectBus(d.busId)}
-                className="flex w-full items-center gap-1.5 rounded border border-amber-500/30 bg-amber-500/15 px-2 py-1 text-left text-[11px] text-amber-300"
+                className="flex w-full items-center gap-1.5 rounded border border-amber-500/30 bg-amber-500/[0.07] px-2 py-1 text-left text-[11px] text-amber-300"
               >
                 <TriangleAlert className="h-3.5 w-3.5 shrink-0" />
                 <span className="font-mono">{d.busId}</span> delayed +{d.delayMin} min

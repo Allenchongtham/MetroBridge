@@ -6,11 +6,7 @@ export function DepotLayer() {
   return (
     <>
       {DEPOTS.map((d) => (
-        <Marker
-          key={d.id}
-          position={[d.lat, d.lng]}
-          icon={depotIcon(`${d.name} · ${d.spares} spare${d.spares > 1 ? 's' : ''}`)}
-        >
+        <Marker key={d.id} position={[d.lat, d.lng]} icon={depotIcon(`${d.name} (${d.spares})`)}>
           <Tooltip direction="top">
             {d.name}: {d.spares} spare bus{d.spares > 1 ? 'es' : ''} on standby
           </Tooltip>

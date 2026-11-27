@@ -16,7 +16,7 @@ export function CorridorTable({ plan }: { plan: PlanState }) {
         <h3 className="section-label">A. Shuttle corridors ({groups.length})</h3>
         <span className="text-[11px] text-mut">Dashed on map until approved</span>
       </div>
-      <div className="divide-y divide-[var(--border-default)] overflow-hidden rounded-lg border border-line">
+      <div className="divide-y divide-[var(--border-default)] overflow-hidden rounded-md border border-line">
         {groups.map(({ corridorId, busIds }) => {
           const c = corridors[corridorId];
           const etas = busIds

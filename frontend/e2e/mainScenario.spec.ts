@@ -40,7 +40,7 @@ test('main disruption: plan → approve → rebalance → recovery → summary',
   await expect(ghostCorridors(page)).toHaveCount(0);
 
   // Live: shuttles start moving people.
-  await expect(page.getByText(/Cumulative by shuttles/)).toBeVisible({ timeout: 60_000 });
+  await expect(page.getByText(/Cumulative shuttle boardings/)).toBeVisible({ timeout: 60_000 });
 
   // Rebalance: accept the suggestion when it arrives.
   const accept = page.getByRole('button', { name: /^Accept \(move \d+ bus(es)?\)$/ });
@@ -54,8 +54,9 @@ test('main disruption: plan → approve → rebalance → recovery → summary',
   const stats = page.getByTestId('summary-stats');
   await expect(stats).toBeVisible({ timeout: 180_000 });
 
+  // The value is the element right after its label.
   const stat = (label: string) =>
-    stats.locator('div.rounded-lg', { hasText: label }).locator('div').nth(1);
+    stats.getByText(label, { exact: true }).locator('xpath=following-sibling::div[1]');
   await expect(stat('Busy routes affected')).toHaveText('0');
   await expect(stat('People moved')).toHaveText(/^~[\d,]+$/);
   await expect(stat('Avg wait (est.)')).toHaveText(/^\d+ min$/);
@@ -70,7 +71,7 @@ test('main disruption: plan → approve → rebalance → recovery → summary',
 
 test('disconnection shows a banner and recovers', async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Live + rebalance', exact: true }).click();
+  await page.getByRole('button', { name: 'Live', exact: true }).click();
   await page.getByLabel('Open scenario and demo controls').click();
   await page.getByRole('button', { name: /disconnect/i }).click();
   await page.keyboard.press('Escape');

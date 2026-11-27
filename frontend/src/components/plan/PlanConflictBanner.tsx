@@ -10,7 +10,7 @@ export function PlanConflictBanner() {
   return (
     <div
       role="alert"
-      className="flex items-start gap-2 rounded-lg border border-amber-500/40 bg-amber-500/15 p-2.5 text-xs text-amber-300"
+      className="flex items-start gap-2 rounded-md border border-amber-500/40 bg-amber-500/[0.07] p-2.5 text-xs text-amber-300"
     >
       <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
       <div className="min-w-0 flex-1">

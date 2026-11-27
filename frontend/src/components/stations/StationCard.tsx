@@ -1,10 +1,9 @@
 import clsx from 'clsx';
-import { Bus } from 'lucide-react';
 import { memo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { StatusPill } from '@/components/common/StatusPill';
 import { STATION_BY_ID } from '@/data/network/networkData';
-import { STATION_STATUS_STYLE } from '@/lib/colors';
+import { METRO_LINE_COLOR, STATION_STATUS_STYLE } from '@/lib/colors';
 import { formatEstimate, formatTrend } from '@/lib/format';
 import { useControlRoomStore } from '@/store/controlRoomStore';
 import type { StationId } from '@/types/contracts';
@@ -45,23 +44,42 @@ export const StationCard = memo(function StationCard({
     !insideSuspended &&
     (station.status === 'normal' || station.status === 'cleared');
 
+  const railColor = insideSuspended ? METRO_LINE_COLOR : style.color;
+  const rail = (
+    <div className="relative flex w-3 shrink-0 justify-center" aria-hidden>
+      <span
+        className={clsx(
+          'absolute bottom-[-8px] top-4 w-px',
+          insideSuspended ? 'border-l border-dashed' : 'bg-[var(--border-strong)]',
+        )}
+        style={insideSuspended ? { borderColor: railColor } : undefined}
+      />
+      <span
+        className={clsx(
+          'relative mt-3 h-[7px] w-[7px] rounded-full',
+          station.status === 'critical' && 'pulse-critical',
+        )}
+        style={{ background: railColor }}
+      />
+    </div>
+  );
+  const cardClass = clsx(
+    'min-w-0 flex-1 rounded-[5px] border text-left transition-colors',
+    selected ? 'border-blue-500/60 bg-hover' : 'border-line bg-elevated hover:bg-hover',
+  );
+
   if (quiet) {
     return (
-      <button
-        onClick={() => selectStation(stationId)}
-        className={clsx(
-          'flex w-full items-center justify-between rounded-lg border bg-base/60 px-3 py-2 text-left transition-colors hover:border-cyan-500/50',
-          selected ? 'border-cyan-400' : 'border-line',
-        )}
-      >
-        <div className="flex min-w-0 items-center gap-2">
-          <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: style.color }} />
-          <span className="truncate text-sm font-medium text-pri">{info.name}</span>
-        </div>
-        <span className="flex shrink-0 items-center gap-1 text-[11px] font-medium text-emerald-400">
-          ✓ {station.status === 'cleared' ? 'Cleared' : 'Normal'}
-        </span>
-      </button>
+      <div className="flex gap-2">
+        {rail}
+        <button
+          onClick={() => selectStation(stationId)}
+          className={clsx(cardClass, 'flex items-center justify-between gap-2 px-2.5 py-2')}
+        >
+          <span className="truncate text-[13px] font-medium text-pri">{info.name}</span>
+          <StatusPill status={station.status === 'cleared' ? 'cleared' : 'normal'} />
+        </button>
+      </div>
     );
   }
 
@@ -72,84 +90,70 @@ export const StationCard = memo(function StationCard({
     .map(([dest, pct]) => `${dest} ${pct}%`)
     .join(' · ');
   const nextEta = arrivingEtas.length ? Math.min(...arrivingEtas) : undefined;
+  const n = arrivingEtas.length;
 
   return (
-    <button
-      onClick={() => selectStation(stationId)}
-      className={clsx(
-        'card-elevated w-full space-y-2 rounded-lg border p-3 text-left transition-all hover:border-cyan-500/50',
-        selected ? 'border-cyan-400' : 'border-line',
-        insideSuspended && 'border-l-4 border-l-purple-500',
-      )}
-    >
-      <div className="flex items-center justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2">
+    <div className="flex gap-2">
+      {rail}
+      <button
+        onClick={() => selectStation(stationId)}
+        className={clsx(cardClass, 'space-y-1.5 px-2.5 py-2')}
+      >
+        <div className="flex items-center justify-between gap-2">
+          <span className="truncate text-[13px] font-medium text-pri">{info.name}</span>
+          <StatusPill status={station.status} />
+        </div>
+
+        {insideSuspended && (
+          <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-purple-300">
+            {metroPartial ? 'Disrupted' : 'Suspended'} section
+          </div>
+        )}
+
+        <div className="flex items-baseline justify-between gap-2">
+          <span className="tabular-nums">
+            <span className="text-[15px] font-semibold text-pri">
+              {formatEstimate(station.waiting)}
+            </span>{' '}
+            <span className="text-[11px] text-mut">/ {info.capacity.toLocaleString('en-IN')}</span>
+          </span>
           <span
             className={clsx(
-              'h-2.5 w-2.5 shrink-0 rounded-full',
-              station.status === 'critical' && 'pulse-critical',
+              'font-mono text-[11px]',
+              station.growthPerMin > 0
+                ? 'text-red-400'
+                : station.growthPerMin < 0
+                  ? 'text-blue-400'
+                  : 'text-sec',
             )}
-            style={{ background: style.color }}
-          />
-          <span className="truncate text-sm font-semibold text-pri">{info.name}</span>
+          >
+            {formatTrend(station.growthPerMin)}
+          </span>
         </div>
-        <StatusPill status={station.status} />
-      </div>
 
-      {insideSuspended && (
-        <div className="text-[11px] font-medium text-purple-300">
-          ✕ Inside {metroPartial ? 'disrupted' : 'suspended'} section
-        </div>
-      )}
-
-      <div className="flex items-baseline justify-between">
-        <span className="text-base font-semibold tabular-nums text-pri">
-          {formatEstimate(station.waiting)}{' '}
-          <span className="text-xs font-normal text-sec">waiting</span>
-        </span>
-        <span
-          className={clsx(
-            'font-mono text-xs font-medium',
-            station.growthPerMin > 0
-              ? 'text-red-400'
-              : station.growthPerMin < 0
-                ? 'text-blue-400'
-                : 'text-sec',
-          )}
-        >
-          {formatTrend(station.growthPerMin)}
-        </span>
-      </div>
-
-      <div
-        className="h-1.5 w-full overflow-hidden rounded-full bg-base"
-        role="meter"
-        aria-label="Crowding"
-        aria-valuenow={gaugePct}
-        aria-valuemin={0}
-        aria-valuemax={100}
-      >
         <div
-          className="h-full rounded-full transition-all duration-300"
-          style={{ width: `${gaugePct}%`, background: style.color }}
-        />
-      </div>
+          className="h-[3px] w-full overflow-hidden rounded-full bg-base"
+          role="meter"
+          aria-label="Crowding"
+          aria-valuenow={gaugePct}
+          aria-valuemin={0}
+          aria-valuemax={100}
+        >
+          <div
+            className="h-full rounded-full transition-all duration-300"
+            style={{ width: `${gaugePct}%`, background: style.color }}
+          />
+        </div>
 
-      {topDestinations && <div className="truncate text-[11px] text-sec">→ {topDestinations}</div>}
-
-      <div
-        className={clsx(
-          'flex items-center gap-1.5 text-[11px] font-medium',
-          arrivingEtas.length ? 'text-cyan-400' : 'text-amber-400',
-        )}
-      >
-        <Bus className="h-3.5 w-3.5" aria-hidden />
-        <span>
-          {arrivingEtas.length
-            ? `${arrivingEtas.length} arriving · ${nextEta === 0 ? 'next arriving now' : `next in ${nextEta} min`}`
-            : 'No buses assigned'}
-        </span>
-      </div>
-    </button>
+        <div className="flex items-center justify-between gap-2 text-[11px]">
+          <span className="truncate text-sec">{topDestinations}</span>
+          <span className={clsx('shrink-0 font-mono', n ? 'text-blue-400' : 'text-amber-400')}>
+            {n
+              ? `${n} bus${n === 1 ? '' : 'es'} · ${nextEta === 0 ? 'now' : `${nextEta}m`}`
+              : 'No bus'}
+          </span>
+        </div>
+      </button>
+    </div>
   );
 });

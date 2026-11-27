@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { Bus, ChevronDown, ChevronUp, Clock, Workflow } from 'lucide-react';
+import { Bus, ChevronDown, ChevronUp, ListOrdered, Workflow } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { BusPoolTable } from '@/components/bus/BusPoolTable';
 import { PipelineView } from '@/components/pipeline/PipelineView';
@@ -20,8 +20,10 @@ function TabButton({ tab, active, shortcut, children }: TabButtonProps) {
     <button
       onClick={() => setDockTab(tab)}
       className={clsx(
-        'flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-semibold',
-        active ? 'bg-elevated text-pri' : 'text-sec hover:text-pri',
+        'flex items-center gap-1.5 rounded-[5px] border px-2.5 py-1 text-xs font-medium',
+        active
+          ? 'border-line-strong bg-elevated text-pri'
+          : 'border-transparent text-sec hover:text-pri',
       )}
       role="tab"
       aria-selected={active}
@@ -32,7 +34,7 @@ function TabButton({ tab, active, shortcut, children }: TabButtonProps) {
   );
 }
 
-/** Bottom dock (brief 7.1): Timeline · Pipeline · Bus pool. Collapsible. */
+/** Bottom dock (brief 7.1): Condense pipeline · Event log · Fleet pool. Collapsible. */
 export function BottomDock() {
   const tab = useControlRoomStore((s) => s.ui.dockTab);
   const collapsed = useControlRoomStore((s) => s.ui.dockCollapsed);
@@ -44,26 +46,22 @@ export function BottomDock() {
     <section
       className={clsx(
         'z-20 flex shrink-0 flex-col border-t border-line bg-panel transition-[height] duration-200',
-        collapsed ? 'h-10' : 'h-[220px]',
+        collapsed ? 'h-9' : 'h-[220px]',
       )}
     >
-      <div className="flex h-10 shrink-0 items-center justify-between border-b border-line px-4">
+      <div className="flex h-9 shrink-0 items-center justify-between border-b border-line px-3">
         <div className="flex items-center gap-1" role="tablist" aria-label="Dock">
-          <TabButton tab="timeline" active={tab === 'timeline'} shortcut="1">
-            <Clock className="h-3.5 w-3.5" /> Timeline
-            <span className="rounded-full bg-base px-1.5 font-mono text-[10px] text-sec">
-              {timelineCount}
-            </span>
+          <TabButton tab="pipeline" active={tab === 'pipeline'} shortcut="1">
+            <Workflow className="h-3.5 w-3.5" aria-hidden /> Condense pipeline
+            <span className="pulse-critical h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
           </TabButton>
-          <TabButton tab="pipeline" active={tab === 'pipeline'} shortcut="2">
-            <Workflow className="h-3.5 w-3.5 text-cyan-400" /> Pipeline (Condense live flow)
-            <span className="pulse-critical h-1.5 w-1.5 rounded-full bg-cyan-400" />
+          <TabButton tab="timeline" active={tab === 'timeline'} shortcut="2">
+            <ListOrdered className="h-3.5 w-3.5" aria-hidden /> Event log
+            <span className="font-mono text-[11px] font-normal text-mut">{timelineCount}</span>
           </TabButton>
           <TabButton tab="pool" active={tab === 'pool'} shortcut="3">
-            <Bus className="h-3.5 w-3.5" /> Bus pool
-            <span className="rounded-full bg-base px-1.5 font-mono text-[10px] text-sec">
-              {busCount}
-            </span>
+            <Bus className="h-3.5 w-3.5" aria-hidden /> Fleet pool
+            <span className="font-mono text-[11px] font-normal text-mut">{busCount}</span>
           </TabButton>
         </div>
         <button

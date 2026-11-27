@@ -49,7 +49,7 @@ export function StationDetail({ stationId }: { stationId: StationId }) {
         <StatusPill status={station.status} />
       </div>
 
-      <div className="flex items-baseline justify-between rounded-lg border border-line bg-base p-3.5">
+      <div className="flex items-baseline justify-between rounded-md border border-line bg-base p-3.5">
         <div>
           <div className="text-xs text-sec">Estimated waiting</div>
           <div className="text-2xl font-semibold tabular-nums text-pri">
@@ -81,7 +81,7 @@ export function StationDetail({ stationId }: { stationId: StationId }) {
 
       <section className="space-y-1.5">
         <h4 className="section-label">Waiting over time</h4>
-        <div className="rounded-lg border border-line bg-base p-2">
+        <div className="rounded-md border border-line bg-base p-2">
           <LazyStrandedChart points={station.history} noun="waiting" heightClass="h-32" />
         </div>
       </section>
@@ -99,7 +99,7 @@ export function StationDetail({ stationId }: { stationId: StationId }) {
               >
                 <span className="truncate text-pri">{name}</span>
                 <div className="h-2 overflow-hidden rounded-full bg-base">
-                  <div className="h-full rounded-full bg-cyan-500" style={{ width: `${pct}%` }} />
+                  <div className="h-full rounded-full bg-blue-500" style={{ width: `${pct}%` }} />
                 </div>
                 <span className="text-right font-mono text-sec">{pct}%</span>
               </div>
@@ -118,7 +118,7 @@ export function StationDetail({ stationId }: { stationId: StationId }) {
               <button
                 key={b.id}
                 onClick={() => selectBus(b.id)}
-                className="flex w-full items-center justify-between rounded border border-line bg-base px-2.5 py-1.5 text-xs hover:border-cyan-500/50"
+                className="flex w-full items-center justify-between rounded border border-line bg-base px-2.5 py-1.5 text-xs hover:border-blue-500/50"
               >
                 <span className="flex items-center gap-1.5">
                   <span
@@ -129,7 +129,7 @@ export function StationDetail({ stationId }: { stationId: StationId }) {
                   <span className="text-sec">{b.corridorId}</span>
                 </span>
                 <span
-                  className={clsx('font-mono', b.delayMin > 0 ? 'text-amber-400' : 'text-cyan-400')}
+                  className={clsx('font-mono', b.delayMin > 0 ? 'text-amber-400' : 'text-blue-400')}
                 >
                   {b.etaMin !== undefined ? `${b.etaMin} min` : '—'}
                   {b.delayMin > 0 ? ` (+${b.delayMin})` : ''}
@@ -152,7 +152,7 @@ export function StationDetail({ stationId }: { stationId: StationId }) {
       <section className="space-y-1.5">
         <h4 className="section-label">Passenger message</h4>
         {passenger?.lines.length ? (
-          <div className="space-y-1 rounded-lg border border-line bg-base p-2.5 text-xs">
+          <div className="space-y-1 rounded-md border border-line bg-base p-2.5 text-xs">
             {passenger.lines.map((l) => (
               <div key={l.corridor_id} className="flex items-center justify-between gap-2">
                 <span className="text-pri">
@@ -193,7 +193,7 @@ export function StationDetail({ stationId }: { stationId: StationId }) {
 
 function Tile({ label, value, hint }: { label: string; value?: number; hint: string }) {
   return (
-    <div className="rounded-lg border border-line bg-base p-2.5">
+    <div className="rounded-md border border-line bg-base p-2.5">
       <div className="text-mut">{label}</div>
       <div className="text-base font-semibold tabular-nums text-pri">
         {value !== undefined ? value.toLocaleString('en-IN') : '—'}

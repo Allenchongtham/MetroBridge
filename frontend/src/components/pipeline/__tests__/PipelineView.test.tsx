@@ -36,8 +36,8 @@ describe('pipeline view', () => {
     setup();
     for (const stage of PIPELINE_STAGES)
       expect(screen.getByTestId(`stage-${stage.id}`)).toBeInTheDocument();
-    expect(screen.getByText('Sources (Kafka / MQTT)')).toBeInTheDocument();
-    expect(screen.getByText('UI WebSocket outputs')).toBeInTheDocument();
+    expect(screen.getByText('Sources')).toBeInTheDocument();
+    expect(screen.getByText('Sinks (UI WebSocket)')).toBeInTheDocument();
   });
 
   it('reports measured rates once events flow, and decision stages light up during an incident', () => {

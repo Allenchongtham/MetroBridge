@@ -29,7 +29,7 @@ export function PlanActions({ plan }: { plan: PlanState }) {
       <button
         onClick={approve}
         disabled={blocked}
-        className="flex h-12 w-full items-center justify-center gap-2 rounded-md bg-emerald-600 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-emerald-500 disabled:cursor-not-allowed disabled:opacity-60"
+        className="btn-approve flex h-10 w-full items-center justify-center gap-2"
       >
         {approving || plan.awaitingRecalc ? (
           <LoaderCircle className="h-4 w-4 animate-spin" />
@@ -44,7 +44,9 @@ export function PlanActions({ plan }: { plan: PlanState }) {
               : `Approve plan (${busCount} buses)`}
         </span>
         {!blocked && (
-          <kbd className="ml-1 rounded bg-emerald-700/80 px-1.5 py-0.5 text-[11px]">A</kbd>
+          <kbd className="ml-1 rounded-[3px] border border-white/25 bg-black/20 px-1.5 font-mono text-[10px]">
+            A
+          </kbd>
         )}
       </button>
       <div className="grid grid-cols-2 gap-2">
@@ -52,15 +54,12 @@ export function PlanActions({ plan }: { plan: PlanState }) {
           <>
             <button
               onClick={finishEditingPlan}
-              className="h-9 rounded-md border border-cyan-400 bg-cyan-500/10 text-xs font-medium text-cyan-400"
+              className="h-9 rounded-[5px] border border-blue-500/60 bg-blue-500/[0.07] text-xs font-medium text-blue-400"
             >
               Done editing{editCount ? ` (${editCount})` : ''}{' '}
               <kbd className="ml-1 text-[10px]">E</kbd>
             </button>
-            <button
-              onClick={cancelEditingPlan}
-              className="h-9 rounded-md border border-line text-xs font-medium text-sec hover:text-pri"
-            >
+            <button onClick={cancelEditingPlan} className="btn-matte h-9 text-sec hover:text-pri">
               Cancel edits <kbd className="ml-1 text-[10px]">Esc</kbd>
             </button>
           </>
@@ -69,16 +68,14 @@ export function PlanActions({ plan }: { plan: PlanState }) {
             <button
               onClick={startEditingPlan}
               disabled={blocked}
-              className={clsx(
-                'h-9 rounded-md border border-line text-xs font-medium text-pri hover:bg-elevated disabled:opacity-50',
-              )}
+              className={clsx('btn-matte h-9 disabled:opacity-50')}
             >
               Edit plan <kbd className="ml-1 text-[10px]">E</kbd>
             </button>
             <button
               onClick={() => setRejectDialogOpen(true)}
               disabled={approving}
-              className="h-9 rounded-md border border-red-500/40 text-xs font-medium text-red-400 hover:bg-red-500/10 disabled:opacity-50"
+              className="btn-matte h-9 text-red-400 disabled:opacity-50"
             >
               Reject plan
             </button>

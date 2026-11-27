@@ -10,9 +10,9 @@ beforeEach(() =>
 describe('KpiStrip', () => {
   it('reads calm when the line is normal', () => {
     render(<KpiStrip />);
-    expect(screen.getByText('0 of 8')).toBeInTheDocument();
-    expect(screen.getByText('All lines normal')).toBeInTheDocument();
-    expect(screen.getByText('0 buses taken (201, 500-D)')).toBeInTheDocument();
+    expect(screen.getByText('0 / 8')).toBeInTheDocument();
+    expect(screen.getByText('Baseline')).toBeInTheDocument();
+    expect(screen.getByText('Rt 201, Rt 500-D untouched')).toBeInTheDocument();
   });
 
   it('derives stranded and affected counts from stations', async () => {
@@ -38,7 +38,7 @@ describe('KpiStrip', () => {
       };
     });
     render(<KpiStrip />);
-    expect(screen.getByText('2 of 8')).toBeInTheDocument();
+    expect(screen.getByText('2 / 8')).toBeInTheDocument();
     expect(screen.getByText('Magadi Road ↔ MG Road suspended')).toBeInTheDocument();
     expect(await screen.findByText('~3,500')).toBeInTheDocument();
   });

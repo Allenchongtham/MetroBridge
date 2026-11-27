@@ -28,7 +28,7 @@ export function RecoveryPanel() {
 
   return (
     <>
-      <div className="space-y-1.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+      <div className="space-y-1.5 rounded-md border border-emerald-500/30 bg-emerald-500/[0.07] p-3.5">
         <div className="flex items-center gap-2 text-sm font-semibold text-emerald-400">
           <CircleCheck className="h-4 w-4" />
           <span>
@@ -48,7 +48,7 @@ export function RecoveryPanel() {
         <Tile label="Back at depot" value={fleet.released} tone="text-emerald-400" />
       </div>
 
-      <div className="flex items-center justify-between rounded-lg border border-line bg-base p-3 text-xs">
+      <div className="flex items-center justify-between rounded-md border border-line bg-base p-3 text-xs">
         <span className="text-sec">Still waiting across stations</span>
         <span className="font-semibold text-pri">
           {formatEstimate(kpis.stranded)}{' '}
@@ -60,8 +60,8 @@ export function RecoveryPanel() {
 
       <CorridorProgress />
 
-      <div className="flex items-center gap-2 rounded-lg border border-line bg-base p-3 text-xs text-sec">
-        <LoaderCircle className="h-4 w-4 animate-spin text-cyan-400" />
+      <div className="flex items-center gap-2 rounded-md border border-line bg-base p-3 text-xs text-sec">
+        <LoaderCircle className="h-4 w-4 animate-spin text-blue-400" />
         Incident summary is generated once queues have cleared.
       </div>
     </>
@@ -78,7 +78,7 @@ function Tile({
   tone?: string;
 }) {
   return (
-    <div className="rounded-lg border border-line bg-base p-2.5">
+    <div className="rounded-md border border-line bg-base p-2.5">
       <div className="text-mut">{label}</div>
       <div className={`text-lg font-semibold tabular-nums ${tone}`}>{value}</div>
     </div>

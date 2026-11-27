@@ -1,24 +1,35 @@
 /*
- * Design tokens (brief Section 6). Dark is the default theme; `html.light` switches to light.
+ * Design tokens: dispatch-console look (design/template/dispatch-console-template.html).
+ * Dark is the default theme; `html.light` switches to light. Muted text is darkened/lightened
+ * from the template so it meets WCAG AA (4.5:1) on every surface.
  * Status, bus-class and corridor colours live in src/lib/colors.ts so JS (map, charts) can use them.
  */
 :root {
-  --bg-base: #0f1419;
-  --chart-series: #0fa0bf;
-  --bg-panel: #161c24;
-  --bg-elevated: #1e2632;
-  --border-default: #2a3441;
-  --text-primary: #e8edf3;
-  --text-secondary: #9aa6b2;
-  --text-muted: #8592a0;
-  --panel-shadow: none;
-  --map-marker-outline: #0f1419;
+  --bg-base: #0c1017;
+  --bg-panel: #121721;
+  --bg-elevated: #181f2c;
+  --bg-hover: #1e2736;
+  --border-default: #222b3a;
+  --border-strong: #2e3a4e;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --text-muted: #8090a6;
+  --panel-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --chart-series: #4a90d9;
+  --map-marker-outline: #0c1017;
+
+  --btn-primary: #2b6cb0;
+  --btn-primary-border: #3b82c4;
+  --btn-primary-hover: #3279c4;
+  --btn-approve: #26734d;
+  --btn-approve-border: #318b5e;
+  --btn-approve-hover: #2d855a;
 
   --status-normal: #22c55e;
   --status-building: #f59e0b;
   --status-critical: #ef4444;
   --status-recovering: #3b82f6;
-  --status-info: #06b6d4;
+  --status-info: #3b82f6;
   --status-stale: #6b7280;
   --metro-line: #8b5cf6;
 
@@ -26,15 +37,17 @@
 }
 
 html.light {
-  --bg-base: #f7f8fa;
-  --chart-series: #0891b2;
+  --bg-base: #f3f5f8;
   --bg-panel: #ffffff;
-  --bg-elevated: #ffffff;
-  --border-default: #e3e7ed;
-  --text-primary: #111827;
-  --text-secondary: #4b5563;
-  --text-muted: #687280;
-  --panel-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --bg-elevated: #f8fafc;
+  --bg-hover: #eef2f6;
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #5f6e83;
+  --panel-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+  --chart-series: #2b6cb0;
   --map-marker-outline: #ffffff;
 
   color-scheme: light;

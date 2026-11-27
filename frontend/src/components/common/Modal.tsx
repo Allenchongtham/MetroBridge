@@ -36,7 +36,7 @@ export function Modal({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/60 p-3.5 backdrop-blur-sm"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -47,7 +47,7 @@ export function Modal({
         aria-modal="true"
         tabIndex={-1}
         className={clsx(
-          'flex max-h-[90vh] w-full flex-col overflow-hidden rounded-xl border border-line bg-panel shadow-2xl outline-none',
+          'flex max-h-[90vh] w-full flex-col overflow-hidden rounded-md border border-line bg-panel shadow-2xl outline-none',
           SIZE[size],
         )}
       >

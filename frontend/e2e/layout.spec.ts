@@ -5,7 +5,7 @@ const VIEWPORTS = [
   { width: 1920, height: 1080 },
   { width: 1440, height: 900 },
 ];
-const STATES = ['Idle', 'Plan review', 'Live + rebalance', 'Summary'];
+const STATES = ['Idle', 'Plan', 'Live', 'Summary'];
 
 for (const vp of VIEWPORTS) {
   test(`layout fits ${vp.width}×${vp.height}`, async ({ page }) => {

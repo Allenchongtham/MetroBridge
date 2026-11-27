@@ -18,14 +18,14 @@ interface KpiTileProps {
 function KpiTile({ label, tooltip, value, sub, subClass }: KpiTileProps) {
   return (
     <div
-      className="flex flex-col justify-between rounded-lg border border-line bg-base/70 px-3 py-1.5"
+      className="flex min-w-0 flex-col justify-center border-line px-3.5 py-2 [&:not(:last-child)]:border-r"
       title={tooltip}
     >
-      <span className="truncate text-[11px] font-medium text-sec">{label}</span>
-      <div className="mt-0.5 whitespace-nowrap text-2xl font-semibold leading-tight tabular-nums text-pri">
+      <span className="section-label truncate">{label}</span>
+      <div className="mt-0.5 whitespace-nowrap text-xl font-semibold leading-tight tabular-nums text-pri">
         {value}
       </div>
-      <div className={clsx('truncate text-[11px] font-medium', subClass)}>{sub}</div>
+      <div className={clsx('truncate text-[11px]', subClass)}>{sub}</div>
     </div>
   );
 }
@@ -60,11 +60,11 @@ export function KpiStrip() {
       <section
         aria-busy
         aria-label="Key figures (loading)"
-        className="shrink-0 border-b border-line bg-panel px-4 py-2.5"
+        className="shrink-0 border-b border-line bg-panel px-3.5 py-2"
       >
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
           {Array.from({ length: 6 }, (_, n) => (
-            <Skeleton key={n} className="h-[78px]" />
+            <Skeleton key={n} className="h-[62px]" />
           ))}
         </div>
       </section>
@@ -75,11 +75,11 @@ export function KpiStrip() {
     <section
       aria-live="polite"
       aria-label="Key figures"
-      className="shrink-0 border-b border-line bg-panel px-4 py-2.5"
+      className="shrink-0 border-b border-line bg-panel"
     >
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
         <KpiTile
-          label="People stranded (est.)"
+          label="Stranded (est.)"
           tooltip="Estimated from metro gate counts and historical destination splits."
           value={
             k.stranded > 0 ? (
@@ -91,24 +91,24 @@ export function KpiStrip() {
               '0'
             )
           }
-          sub={idle || resolved ? 'All lines normal' : trendText}
+          sub={idle ? 'Baseline' : resolved ? 'Stable' : trendText}
           subClass={idle || resolved ? 'text-emerald-400' : trendClass}
         />
         <KpiTile
           label="Stations affected"
           tooltip="Stations with active queues or inside the suspended section."
-          value={`${k.stationsAffected} of ${k.stationsTotal}`}
+          value={`${k.stationsAffected} / ${k.stationsTotal}`}
           sub={
             suspended
               ? `${stationName(metro.from!)} ↔ ${stationName(metro.to!)} ${metro.status === 'suspended' ? 'suspended' : 'disrupted'}`
               : k.stationsAffected > 0
                 ? 'Queues clearing'
-                : 'Line clear'
+                : 'All stations clear'
           }
           subClass={k.stationsAffected > 0 ? 'text-amber-400' : 'text-emerald-400'}
         />
         <KpiTile
-          label="Buses deployed"
+          label="Shuttles deployed"
           tooltip="Buses assigned to shuttle corridors."
           value={
             k.busesDeployed > 0 ? (
@@ -123,15 +123,15 @@ export function KpiStrip() {
             k.busesDeployed > 0
               ? `${k.busesEnRoute} en route · ${k.busesServing} serving`
               : planPending
-                ? 'Awaiting approval'
+                ? 'Pending approval'
                 : 'Depot spares ready'
           }
           subClass={
-            k.busesDeployed > 0 ? 'text-cyan-400' : planPending ? 'text-amber-400' : 'text-sec'
+            k.busesDeployed > 0 ? 'text-blue-400' : planPending ? 'text-amber-400' : 'text-sec'
           }
         />
         <KpiTile
-          label="Avg wait at stations"
+          label="Est. avg wait"
           tooltip="Estimated average wait across affected stations (queue ÷ clearing rate)."
           value={
             k.avgWaitMin !== undefined ? (
@@ -140,25 +140,29 @@ export function KpiStrip() {
               '—'
             )
           }
-          sub={k.avgWaitMin !== undefined ? 'Est. across affected stops' : 'Normal headways'}
+          sub={k.avgWaitMin !== undefined ? 'Across affected stations' : 'Normal headways'}
           subClass="text-sec"
         />
         <KpiTile
-          label="People moved"
+          label="Commuters moved"
           tooltip="Total commuters carried by MetroBridge shuttles."
           value={<AnimatedNumber value={k.peopleMoved} />}
           sub={
             k.busesDeployed > 0 || k.peopleMoved > 0
-              ? 'Cumulative by shuttles'
-              : 'No shuttles running'
+              ? 'Cumulative shuttle boardings'
+              : 'Since incident start'
           }
           subClass={k.peopleMoved > 0 ? 'text-emerald-400' : 'text-sec'}
         />
         <KpiTile
-          label="Busy routes protected"
+          label="Protected routes"
           tooltip="High-load routes are locked so their riders are never stranded."
-          value={`${k.protectedRoutes} routes`}
-          sub={`${k.protectedBusesTaken} buses taken (${PROTECTED_ROUTES.map((r) => r.id).join(', ')})`}
+          value={`${k.protectedRoutes} locked`}
+          sub={
+            k.protectedBusesTaken === 0
+              ? `${PROTECTED_ROUTES.map((r) => `Rt ${r.id}`).join(', ')} untouched`
+              : `${k.protectedBusesTaken} buses taken from protected routes`
+          }
           subClass={k.protectedBusesTaken === 0 ? 'text-emerald-400' : 'text-red-400'}
         />
       </div>

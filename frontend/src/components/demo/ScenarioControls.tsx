@@ -10,12 +10,12 @@ const TRIGGERS: { id: DemoTrigger; label: string; className: string }[] = [
   {
     id: 'restore_metro',
     label: 'Restore metro',
-    className: 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300',
+    className: 'border-emerald-500/40 bg-emerald-500/[0.07] text-emerald-300',
   },
   {
     id: 'delay_bus',
     label: 'Delay a bus',
-    className: 'border-amber-500/40 bg-amber-500/15 text-amber-300',
+    className: 'border-amber-500/40 bg-amber-500/[0.07] text-amber-300',
   },
   {
     id: 'freeze_bus_gps',
@@ -39,7 +39,7 @@ const SHORTCUTS = [
   ['Approve plan', 'A'],
   ['Edit plan / done', 'E'],
   ['Search bus pool', '/'],
-  ['Timeline · Pipeline · Bus pool', '1 2 3'],
+  ['Condense pipeline · Event log · Fleet pool', '1 2 3'],
   ['Close panel / dialog', 'Esc'],
 ];
 
@@ -85,8 +85,8 @@ export function ScenarioControls() {
             <X className="h-4 w-4" />
           </button>
         </div>
-        <div className="flex-1 space-y-4 overflow-y-auto p-4 text-xs">
-          <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-2.5 text-amber-300">
+        <div className="flex-1 space-y-4 overflow-y-auto p-3.5 text-xs">
+          <div className="rounded-md border border-amber-500/30 bg-amber-500/[0.07] p-2.5 text-amber-300">
             Demo-only controls. All telemetry and Condense events are simulated.
           </div>
 
@@ -101,8 +101,8 @@ export function ScenarioControls() {
                   className={clsx(
                     'w-full rounded-md border px-3 py-2 text-left',
                     demo.scenarioId === sc.id
-                      ? 'border-cyan-500/60 bg-cyan-500/10'
-                      : 'border-line bg-elevated hover:border-cyan-500/50',
+                      ? 'border-blue-500/60 bg-blue-500/[0.07]'
+                      : 'border-line bg-elevated hover:border-blue-500/50',
                   )}
                 >
                   <div className="font-medium text-pri">
@@ -144,7 +144,7 @@ export function ScenarioControls() {
                   className={clsx(
                     'flex-1 rounded border py-1 font-mono text-[11px]',
                     demo.speed === sp
-                      ? 'border-cyan-500/60 bg-cyan-500/15 text-cyan-300'
+                      ? 'border-blue-500/60 bg-blue-500/[0.07] text-blue-300'
                       : 'border-line text-sec',
                   )}
                 >
@@ -158,7 +158,7 @@ export function ScenarioControls() {
                 <button
                   key={s.id}
                   onClick={() => triggerDemo(s.id)}
-                  className="flex-1 rounded border border-line py-1 text-[11px] text-pri hover:border-cyan-500/50"
+                  className="flex-1 rounded border border-line py-1 text-[11px] text-pri hover:border-blue-500/50"
                 >
                   {s.label}
                 </button>

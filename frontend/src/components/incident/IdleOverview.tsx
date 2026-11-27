@@ -19,7 +19,7 @@ export function IdleOverview() {
 
   return (
     <>
-      <div className="space-y-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+      <div className="space-y-2 rounded-md border border-emerald-500/30 bg-emerald-500/[0.07] p-3.5">
         <div className="flex items-center gap-2 text-base font-semibold text-emerald-400">
           <CircleCheck className="h-5 w-5" />
           <span>All lines normal</span>
@@ -30,7 +30,7 @@ export function IdleOverview() {
         </p>
       </div>
 
-      <div className="space-y-2.5 rounded-lg border border-line bg-base p-3.5">
+      <div className="space-y-2.5 rounded-md border border-line bg-base p-3.5">
         <div className="section-label">Standby fleet</div>
         {DEPOTS.map((d, i) => (
           <div key={d.id} className="flex items-center justify-between text-sm">
@@ -42,7 +42,7 @@ export function IdleOverview() {
         ))}
       </div>
 
-      <div className="space-y-2 rounded-lg border border-line bg-base p-3.5">
+      <div className="space-y-2 rounded-md border border-line bg-base p-3.5">
         <div className="section-label">Demo</div>
         <p className="text-xs text-sec">
           Replay an evening-peak train fault (modelled on the 23 June 2026 Purple Line disruption)
@@ -50,14 +50,11 @@ export function IdleOverview() {
         </p>
         <button
           onClick={() => loadScenario('main_disruption')}
-          className="flex w-full items-center justify-center gap-2 rounded-md bg-purple-600 py-2.5 text-xs font-semibold text-white hover:bg-purple-500"
+          className="btn-primary flex w-full items-center justify-center gap-2 py-2.5"
         >
           <Play className="h-3.5 w-3.5" /> Simulate main disruption
         </button>
-        <button
-          onClick={() => loadScenario('short_glitch')}
-          className="w-full rounded-md border border-line py-2 text-xs font-medium text-sec hover:text-pri"
-        >
+        <button onClick={() => loadScenario('short_glitch')} className="btn-matte w-full py-2">
           Simulate short glitch
         </button>
       </div>

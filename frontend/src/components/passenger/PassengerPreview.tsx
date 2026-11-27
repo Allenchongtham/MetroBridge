@@ -47,11 +47,11 @@ export function PassengerPreview() {
       open={open}
       size="lg"
       onClose={() => setOpen(false)}
-      icon={<MonitorSmartphone className="h-4 w-4 text-cyan-400" />}
+      icon={<MonitorSmartphone className="h-4 w-4 text-blue-400" />}
       title={
         <span className="flex items-center gap-2">
           Passenger info preview
-          <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 font-mono text-[11px] font-normal text-amber-400">
+          <span className="rounded-full border border-amber-500/40 bg-amber-500/[0.07] px-2 py-0.5 font-mono text-[11px] font-normal text-amber-400">
             SIMULATED
           </span>
         </span>
@@ -82,7 +82,7 @@ export function PassengerPreview() {
                 aria-pressed={lang === l}
                 className={clsx(
                   'px-2.5 py-1 font-medium',
-                  lang === l ? 'bg-cyan-500/15 text-cyan-300' : 'text-sec',
+                  lang === l ? 'bg-blue-500/[0.07] text-blue-300' : 'text-sec',
                 )}
               >
                 {l === 'en' ? 'English' : 'ಕನ್ನಡ'}
@@ -94,21 +94,21 @@ export function PassengerPreview() {
     >
       <div className="space-y-5 p-5" lang={lang}>
         {/* Station display board: always dark, like the real hardware. */}
-        <div className="space-y-4 rounded-xl border-2 border-purple-500/40 bg-[#0B0F14] p-5 text-white shadow-inner">
+        <div className="space-y-4 rounded-[5px] border border-[#2E3A4E] bg-[#0B0F14] p-5 text-white">
           <div className="flex items-center justify-between border-b border-gray-800 pb-3">
             <div className="text-xl font-bold tracking-wide">
               {lang === 'en' ? name.toUpperCase() : name}
             </div>
-            <div className="font-mono text-lg text-cyan-400">
+            <div className="font-mono text-lg text-blue-400">
               {now ? formatClock(now, false) : '--:--'}
             </div>
           </div>
           {alert ? (
-            <div className="rounded-lg border border-amber-500/40 bg-amber-500/15 px-3 py-2 text-sm font-medium text-amber-300">
+            <div className="rounded-md border border-amber-500/40 bg-amber-500/[0.07] px-3 py-2 text-sm font-medium text-amber-300">
               {alert}
             </div>
           ) : (
-            <div className="rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-sm font-medium text-emerald-300">
+            <div className="rounded-md border border-emerald-500/40 bg-emerald-500/[0.07] px-3 py-2 text-sm font-medium text-emerald-300">
               {t.normal}
             </div>
           )}
@@ -118,14 +118,14 @@ export function PassengerPreview() {
                 {t.freeShuttles}
               </div>
               {lines.length === 0 ? (
-                <div className="rounded-lg border border-white/10 bg-white/5 p-2.5 text-sm text-gray-300">
+                <div className="rounded-md border border-white/10 bg-white/5 p-2.5 text-sm text-gray-300">
                   {t.noShuttle}
                 </div>
               ) : (
                 lines.map((l) => (
                   <div
                     key={l.corridor_id}
-                    className="flex items-center justify-between rounded-lg border border-white/10 bg-white/5 p-2.5 text-sm"
+                    className="flex items-center justify-between rounded-md border border-white/10 bg-white/5 p-2.5 text-sm"
                   >
                     <div className="flex items-center gap-2.5">
                       <span
@@ -139,7 +139,7 @@ export function PassengerPreview() {
                       <span className="rounded bg-white/10 px-2 py-0.5">{t.gate(l.gate)}</span>
                       <span className="font-semibold text-emerald-400">{t.every(l.every_min)}</span>
                       {l.next_min !== undefined && (
-                        <span className="text-cyan-300">{t.nextIn(l.next_min)}</span>
+                        <span className="text-blue-300">{t.nextIn(l.next_min)}</span>
                       )}
                     </div>
                   </div>
@@ -150,7 +150,7 @@ export function PassengerPreview() {
         </div>
 
         {/* Phone notification */}
-        <div className="flex items-start gap-3 rounded-xl border border-line bg-base p-4">
+        <div className="flex items-start gap-3 rounded-md border border-line bg-base p-3.5">
           <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-purple-500/20 text-purple-400">
             <Smartphone className="h-4 w-4" />
           </div>

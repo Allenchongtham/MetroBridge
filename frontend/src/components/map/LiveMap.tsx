@@ -13,7 +13,6 @@ import { MetroLineLayer } from './layers/MetroLineLayer';
 import { ProtectedRouteLayer } from './layers/ProtectedRouteLayer';
 import { StationLayer } from './layers/StationLayer';
 import { MapLayerControls } from './MapLayerControls';
-import { MapLegend } from './MapLegend';
 
 const TILES = {
   dark: {
@@ -92,7 +91,7 @@ export function LiveMap() {
           attribution="Tiles © Esri — Esri, HERE, Garmin, OSM"
         />
         <TileLayer key={`${theme}-labels`} url={tiles.labels} maxZoom={16} />
-        <ZoomControl position="bottomright" />
+        <ZoomControl position="topright" />
         {layers.protectedRoutes && <ProtectedRouteLayer />}
         <MetroLineLayer />
         {layers.corridors && <CorridorLayer />}
@@ -102,7 +101,6 @@ export function LiveMap() {
         <BusLayer />
       </MapContainer>
       <MapLayerControls onFit={fitAll} />
-      <MapLegend />
       <ToastStack />
     </section>
   );

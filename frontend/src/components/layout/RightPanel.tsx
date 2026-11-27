@@ -46,10 +46,10 @@ export function RightPanel() {
           <>
             {isDetail ? (
               <button onClick={clearSelection} className="hover:text-pri">
-                Control room
+                Dispatch console
               </button>
             ) : (
-              <span className="font-medium text-pri">Control room</span>
+              <span className="font-medium text-pri">Dispatch console</span>
             )}
             <span>/</span>
             <span className={isDetail ? 'font-medium text-pri' : ''}>

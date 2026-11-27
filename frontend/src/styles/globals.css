@@ -23,16 +23,17 @@
     font-family: 'Inter', 'Noto Sans Kannada', system-ui, sans-serif;
     background-color: var(--bg-base);
     color: var(--text-primary);
-    font-size: 14px;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
     line-height: 1.45;
     overflow-x: hidden;
   }
   :focus-visible {
-    outline: 2px solid #22d3ee;
+    outline: 2px solid #60a5fa;
     outline-offset: 2px;
   }
   html.light :focus-visible {
-    outline-color: #0e7490;
+    outline-color: #1d4ed8;
   }
   kbd {
     font-family: 'JetBrains Mono', 'Noto Sans Kannada', monospace;
@@ -44,11 +45,37 @@
     background-color: var(--bg-elevated);
     box-shadow: var(--panel-shadow);
   }
+  /* Small uppercase heading used for every panel section. */
   .section-label {
-    @apply text-xs font-semibold uppercase tracking-wider text-sec;
+    @apply text-[11px] font-semibold uppercase tracking-[0.06em] text-mut;
   }
-  .btn-ghost {
-    @apply cursor-pointer rounded-md border border-line bg-elevated text-xs font-medium text-pri transition-colors hover:border-cyan-500/50;
+  /* Matte controls (template "btn-matte" family). */
+  .btn-ghost,
+  .btn-matte {
+    @apply cursor-pointer rounded-[5px] border border-line-strong bg-elevated text-xs font-medium text-pri transition-colors hover:bg-hover;
+  }
+  .btn-primary {
+    @apply cursor-pointer rounded-[5px] border text-xs font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+    background-color: var(--btn-primary);
+    border-color: var(--btn-primary-border);
+  }
+  .btn-primary:hover:not(:disabled) {
+    background-color: var(--btn-primary-hover);
+  }
+  .btn-approve {
+    @apply cursor-pointer rounded-[5px] border text-sm font-semibold text-white transition-colors disabled:cursor-not-allowed disabled:opacity-60;
+    background-color: var(--btn-approve);
+    border-color: var(--btn-approve-border);
+  }
+  .btn-approve:hover:not(:disabled) {
+    background-color: var(--btn-approve-hover);
+  }
+  .btn-danger {
+    @apply cursor-pointer rounded-[5px] border border-line-strong bg-elevated text-sm font-medium text-red-400 transition-colors hover:bg-hover;
+  }
+  /* Bordered status tag ("● Critical"). */
+  .tag {
+    @apply inline-flex items-center gap-1 rounded-[4px] border px-1.5 py-px text-[11px] font-medium;
   }
 }
 
@@ -58,15 +85,15 @@
 
 /* Subtle scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-default);
-  border-radius: 999px;
+  background: var(--border-strong);
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
@@ -112,7 +139,7 @@
     opacity: 1;
   }
   100% {
-    transform: translateX(28px);
+    transform: translateX(20px);
     opacity: 0;
   }
 }
@@ -136,13 +163,13 @@
   font-family: 'Inter', 'Noto Sans Kannada', sans-serif !important;
 }
 .station-label-tooltip {
-  background: var(--bg-elevated) !important;
-  border: 1px solid var(--border-default) !important;
+  background: var(--bg-panel) !important;
+  border: 1px solid var(--border-strong) !important;
   color: var(--text-primary) !important;
-  border-radius: 6px !important;
-  padding: 2px 7px !important;
-  font-size: 12px !important;
-  font-weight: 600 !important;
+  border-radius: 4px !important;
+  padding: 2px 6px !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
   white-space: nowrap !important;
 }
@@ -248,4 +275,20 @@ html.light .text-teal-400 {
   width: 32px !important;
   height: 32px !important;
   line-height: 32px !important;
+}
+
+/* Map zoom buttons in panel colours */
+.leaflet-bar {
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 5px !important;
+  overflow: hidden;
+  box-shadow: var(--panel-shadow) !important;
+}
+.leaflet-bar a {
+  background-color: var(--bg-panel) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border-default) !important;
+}
+.leaflet-bar a:hover {
+  background-color: var(--bg-hover) !important;
 }

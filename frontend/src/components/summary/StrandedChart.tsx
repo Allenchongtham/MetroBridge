@@ -20,18 +20,18 @@ import type { HistoryPoint } from '@/store/storeTypes';
  */
 const CHART_THEME = {
   dark: {
-    series: '#0fa0bf',
-    text: '#9aa6b2',
-    muted: '#8592a0',
-    grid: '#2a3441',
-    marker: '#9aa6b2',
+    series: '#4a90d9',
+    text: '#94a3b8',
+    muted: '#8090a6',
+    grid: '#222b3a',
+    marker: '#94a3b8',
   },
   light: {
-    series: '#0891b2',
-    text: '#4b5563',
-    muted: '#687280',
-    grid: '#e3e7ed',
-    marker: '#4b5563',
+    series: '#2b6cb0',
+    text: '#475569',
+    muted: '#5f6e83',
+    grid: '#e2e8f0',
+    marker: '#475569',
   },
 };
 
@@ -119,7 +119,7 @@ export function StrandedChart({
             strokeWidth={2}
             fill={c.series}
             fillOpacity={0.15}
-            activeDot={{ r: 4, stroke: theme === 'dark' ? '#0f1419' : '#f7f8fa', strokeWidth: 2 }}
+            activeDot={{ r: 4, stroke: theme === 'dark' ? '#121721' : '#ffffff', strokeWidth: 2 }}
             isAnimationActive={false}
           />
         </AreaChart>
@@ -136,7 +136,7 @@ function ChartTooltip({
 }: TooltipProps<number, string> & { noun?: string }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="card-elevated rounded-md border border-line px-2.5 py-1.5 text-xs">
+    <div className="bg-elevated rounded-md border border-line px-2.5 py-1.5 text-xs">
       <div className="text-sec">{formatClock(Number(label), false)}</div>
       <div className="font-semibold text-pri">
         {formatEstimate(Number(payload[0].value))} {noun}

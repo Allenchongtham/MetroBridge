@@ -217,7 +217,7 @@ export class MockStream implements DataStream {
         break;
       case 'skip_to_live':
         this.skipToPlanAndApprove();
-        // Land with the rebalance suggestion waiting for the controller (quick button "Live + rebalance").
+        // Land with the rebalance suggestion waiting for the controller (quick button "Live").
         this.fastForward(() => w.hasFired('bus-delayed') && w.pendingRebalanceId !== undefined, 90);
         break;
       case 'skip_to_summary':

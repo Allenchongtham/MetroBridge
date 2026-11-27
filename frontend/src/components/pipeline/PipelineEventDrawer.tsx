@@ -37,7 +37,7 @@ export function PipelineEventDrawer() {
       open
       size="lg"
       onClose={() => close(undefined)}
-      icon={<Braces className="h-4 w-4 text-cyan-400" />}
+      icon={<Braces className="h-4 w-4 text-blue-400" />}
       title={
         <span>
           Condense stage · {stage.label}{' '}
@@ -86,7 +86,7 @@ export function PipelineEventDrawer() {
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-line bg-base p-2.5">
+    <div className="rounded-md border border-line bg-base p-2.5">
       <div className="text-mut">{label}</div>
       <div className="font-mono font-semibold text-pri">{value}</div>
     </div>
@@ -132,7 +132,7 @@ function SampleList({
         {title} ({list.length}, newest first)
       </div>
       {list.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-line p-3 text-mut">
+        <div className="rounded-md border border-dashed border-line p-3 text-mut">
           No events yet.
         </div>
       ) : (
@@ -141,10 +141,10 @@ function SampleList({
             <details
               key={`${env.ts}-${i}`}
               open={i === 0}
-              className="rounded-lg border border-line bg-base"
+              className="rounded-md border border-line bg-base"
             >
               <summary className="flex cursor-pointer items-center gap-2 px-3 py-1.5 font-mono text-[11px]">
-                <span className={clsx(tone === 'in' ? 'text-cyan-400' : 'text-emerald-400')}>
+                <span className={clsx(tone === 'in' ? 'text-blue-400' : 'text-emerald-400')}>
                   {env.type}
                 </span>
                 <span className="text-mut">{env.ts ? formatClock(env.ts) : ''}</span>
@@ -152,7 +152,7 @@ function SampleList({
               <pre
                 className={clsx(
                   'overflow-x-auto border-t border-line px-3 py-2 font-mono text-[11px] leading-relaxed',
-                  tone === 'in' ? 'text-cyan-300' : 'text-emerald-300',
+                  tone === 'in' ? 'text-blue-300' : 'text-emerald-300',
                 )}
               >
                 {JSON.stringify(env, null, 2)}

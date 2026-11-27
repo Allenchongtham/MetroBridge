@@ -106,20 +106,24 @@ export function BusPoolTable() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search bus, route, depot, corridor  ( / )"
             aria-label="Search buses"
-            className="h-7 w-72 rounded-md border border-line bg-base pl-7 pr-2 text-xs text-pri placeholder:text-mut focus:border-cyan-500 focus:outline-none"
+            className="h-7 w-72 rounded-[5px] border border-line-strong bg-base pl-7 pr-2 text-xs text-pri placeholder:text-mut focus:border-blue-500 focus:outline-none"
           />
         </label>
-        <div className="flex items-center gap-1" role="group" aria-label="Filter buses">
+        <div
+          className="flex items-center gap-0.5 rounded-[5px] border border-line bg-base p-0.5"
+          role="group"
+          aria-label="Filter buses"
+        >
           {FILTERS.map((f) => (
             <button
               key={f.id}
               onClick={() => setFilter(f.id)}
               aria-pressed={filter === f.id}
               className={clsx(
-                'rounded-full border px-2.5 py-0.5 text-[11px] font-medium',
+                'rounded-[4px] border px-2.5 py-0.5 text-[11px] font-medium',
                 filter === f.id
-                  ? 'border-cyan-500/60 bg-cyan-500/15 text-cyan-300'
-                  : 'border-line text-sec hover:text-pri',
+                  ? 'border-line-strong bg-elevated text-pri'
+                  : 'border-transparent text-sec hover:text-pri',
               )}
             >
               {f.label}
@@ -130,14 +134,14 @@ export function BusPoolTable() {
           {rows.length} of {Object.keys(buses).length} buses
         </span>
       </div>
-      <div className="min-h-0 flex-1 overflow-auto rounded-lg border border-line">
+      <div className="min-h-0 flex-1 overflow-auto">
         <table className="w-full text-xs">
-          <thead className="sticky top-0 bg-elevated text-left text-[11px] text-sec">
+          <thead className="sticky top-0 border-b border-line bg-panel text-left font-mono text-[10px] uppercase tracking-wider text-mut">
             <tr>
               {COLUMNS.map((c) => (
                 <th
                   key={c.key}
-                  className={clsx('px-2.5 py-1.5 font-medium', c.className)}
+                  className={clsx('px-2.5 py-1.5 font-normal', c.className)}
                   aria-sort={sort.key === c.key ? (sort.asc ? 'ascending' : 'descending') : 'none'}
                 >
                   <button
@@ -166,11 +170,11 @@ export function BusPoolTable() {
                   onClick={() => selectBus(b.id)}
                   className={clsx(
                     'cursor-pointer border-t border-line hover:bg-elevated',
-                    selectedId === b.id && 'bg-cyan-500/10',
+                    selectedId === b.id && 'bg-blue-500/[0.07]',
                   )}
                 >
                   <td className="px-2.5 py-1 font-mono font-semibold text-pri">
-                    <button className="hover:text-cyan-400" onClick={() => selectBus(b.id)}>
+                    <button className="hover:text-blue-400" onClick={() => selectBus(b.id)}>
                       {b.id}
                     </button>
                   </td>
@@ -213,7 +217,7 @@ export function BusPoolTable() {
           </tbody>
         </table>
         {rows.length === 0 && (
-          <div className="p-4 text-center text-xs text-mut">No buses match.</div>
+          <div className="p-3.5 text-center text-xs text-mut">No buses match.</div>
         )}
       </div>
     </div>

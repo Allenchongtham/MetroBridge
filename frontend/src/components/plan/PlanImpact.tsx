@@ -9,8 +9,8 @@ export function PlanImpact({ plan }: { plan: PlanState }) {
     .join(', ');
   const hasEdits = Object.keys(plan.edits).length > 0;
   return (
-    <section className="space-y-1 rounded-lg border border-cyan-500/30 bg-cyan-500/10 p-3 text-xs">
-      <div className="font-semibold text-cyan-300">D. Impact preview</div>
+    <section className="space-y-1 rounded-md border border-blue-500/30 bg-blue-500/[0.07] p-3 text-xs">
+      <div className="font-semibold text-blue-300">D. Impact preview</div>
       <div className="text-pri">
         • Queues expected under control in ~{formatMinutes(impact.est_clear_min)}
       </div>

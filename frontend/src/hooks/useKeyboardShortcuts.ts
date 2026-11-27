@@ -52,10 +52,10 @@ export function useKeyboardShortcuts(): void {
           s.focusBusSearch();
           break;
         case '1':
-          s.setDockTab('timeline');
+          s.setDockTab('pipeline');
           break;
         case '2':
-          s.setDockTab('pipeline');
+          s.setDockTab('timeline');
           break;
         case '3':
           s.setDockTab('pool');

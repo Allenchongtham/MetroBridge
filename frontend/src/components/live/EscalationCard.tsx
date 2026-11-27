@@ -33,8 +33,8 @@ export function EscalationCard() {
             role={critical ? 'alert' : 'status'}
             aria-live={critical ? 'assertive' : 'polite'}
             className={clsx(
-              'space-y-1 rounded-lg border p-2.5',
-              critical ? 'border-red-500/40 bg-red-500/15' : 'border-amber-500/40 bg-amber-500/10',
+              'space-y-1 rounded-[5px] border border-l-[3px] border-line bg-elevated p-2.5',
+              critical ? 'border-l-red-500' : 'border-l-amber-500',
             )}
           >
             <div
@@ -52,14 +52,14 @@ export function EscalationCard() {
               {e.station_id && (
                 <button
                   onClick={() => selectStation(e.station_id!)}
-                  className="rounded border border-line px-2 py-0.5 text-[11px] text-sec hover:text-pri"
+                  className="btn-matte px-2 py-0.5 text-[11px] text-sec hover:text-pri"
                 >
                   View station
                 </button>
               )}
               <button
                 onClick={() => acknowledge(e.escalation_id)}
-                className="rounded border border-line px-2 py-0.5 text-[11px] text-sec hover:text-pri"
+                className="btn-matte px-2 py-0.5 text-[11px] text-sec hover:text-pri"
               >
                 Acknowledge
               </button>

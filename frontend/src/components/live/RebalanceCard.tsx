@@ -13,9 +13,9 @@ export function RebalanceCard() {
   return (
     <section
       aria-label="Rebalancing suggestion"
-      className="space-y-2.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 p-3.5"
+      className="space-y-2.5 rounded-md border border-blue-500/40 bg-blue-500/[0.07] p-3.5"
     >
-      <div className="flex items-center gap-2 text-xs font-semibold text-cyan-300">
+      <div className="flex items-center gap-2 text-xs font-semibold text-blue-300">
         <Lightbulb className="h-4 w-4" />
         <span>Rebalancing suggestion</span>
         <span className="ml-auto flex items-center gap-1 font-mono">
@@ -31,13 +31,13 @@ export function RebalanceCard() {
       <div className="flex gap-2">
         <button
           onClick={() => respond(suggestion.suggestion_id, true)}
-          className="flex-1 rounded-md bg-cyan-600 py-1.5 text-xs font-semibold text-white hover:bg-cyan-500"
+          className="btn-primary flex-1 py-1.5"
         >
           Accept (move {n} bus{n === 1 ? '' : 'es'})
         </button>
         <button
           onClick={() => respond(suggestion.suggestion_id, false)}
-          className="rounded-md border border-line px-3 py-1.5 text-xs text-sec hover:text-pri"
+          className="btn-matte px-3 py-1.5"
         >
           Dismiss
         </button>
