@@ -12,4 +12,6 @@ TOPICS: dict[str, int] = {
     "pipeline-stats": 1,
     "controller-actions": 1,  # must stay 1: approvals processed in order
     "demo-control": 1,
+    "dispatch": 1,  # commands to buses (assign / release), in order
+    "boardings": 3,  # bus passenger counters
 }

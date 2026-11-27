@@ -1,0 +1,192 @@
+[
+ {
+  "type": "metro-status",
+  "ts": "2026-11-28T18:25:00+05:30",
+  "data": {
+   "status": "normal",
+   "line": "Purple Line"
+  },
+  "run": "r1"
+ },
+ {
+  "type": "bus-telemetry",
+  "ts": "2026-11-28T18:25:00+05:30",
+  "data": {
+   "bus_id": "KA-01-F-1023",
+   "lat": 12.992,
+   "lng": 77.661,
+   "heading": 0.0,
+   "speed": 0.0
+  },
+  "run": "r1"
+ },
+ {
+  "type": "station-gate-counts",
+  "ts": "2026-11-28T18:25:10+05:30",
+  "data": {
+   "station_id": "magadi_road",
+   "entries": 10,
+   "exits": 10
+  },
+  "run": "r1"
+ },
+ {
+  "type": "station-demand",
+  "ts": "2026-11-28T18:25:30+05:30",
+  "data": {
+   "station_id": "magadi_road",
+   "waiting_est": 0,
+   "growth_per_min": 0,
+   "dest_split": {},
+   "status": "normal",
+   "est_wait_min": 0
+  },
+  "run": "r1"
+ },
+ {
+  "type": "disruption-impact",
+  "ts": "2026-11-28T18:30:00+05:30",
+  "data": {
+   "incident_id": "INC-1128-01",
+   "affected": [
+    "magadi_road",
+    "majestic",
+    "cubbon_park",
+    "mg_road",
+    "indiranagar"
+   ],
+   "severity": "high"
+  },
+  "run": "r1"
+ },
+ {
+  "type": "deploy-decision",
+  "ts": "2026-11-28T18:33:00+05:30",
+  "data": {
+   "incident_id": "INC-1128-01",
+   "decision": "deploy",
+   "reasons": [
+    "✓ Est. duration 60–120 min (≥ 20 min)",
+    "✓ Queues rising ~+825/min (~2,992 waiting)",
+    "✓ Evening peak hour"
+   ]
+  },
+  "run": "r1"
+ },
+ {
+  "type": "pipeline-stats",
+  "ts": "2026-11-28T18:45:00+05:30",
+  "data": {
+   "stage": "validate_trust",
+   "in_per_s": 12100.0,
+   "out_per_s": 12100.0,
+   "last_event_ts": "2026-11-28T18:45:00+05:30",
+   "sample_in": [
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T18:45:00+05:30",
+     "data": {
+      "station_id": "mg_road",
+      "entries": 31,
+      "exits": 25,
+      "dest_split": {
+       "Whitefield": 40,
+       "KR Puram": 25,
+       "Majestic": 20,
+       "Other": 15
+      }
+     }
+    },
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T18:45:00+05:30",
+     "data": {
+      "station_id": "indiranagar",
+      "entries": 23,
+      "exits": 19,
+      "dest_split": {
+       "Majestic": 45,
+       "Magadi Road": 30,
+       "Other": 25
+      }
+     }
+    },
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T18:45:00+05:30",
+     "data": {
+      "station_id": "baiyappanahalli",
+      "entries": 9,
+      "exits": 9
+     }
+    },
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T18:45:00+05:30",
+     "data": {
+      "station_id": "kr_puram",
+      "entries": 9,
+      "exits": 9
+     }
+    },
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T18:45:00+05:30",
+     "data": {
+      "station_id": "whitefield",
+      "entries": 9,
+      "exits": 9
+     }
+    }
+   ],
+   "sample_out": [
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T18:45:00+05:30",
+     "data": {
+      "station_id": "mg_road",
+      "entries": 31,
+      "exits": 25
+     }
+    },
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T18:45:00+05:30",
+     "data": {
+      "station_id": "indiranagar",
+      "entries": 23,
+      "exits": 19
+     }
+    },
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T18:45:00+05:30",
+     "data": {
+      "station_id": "baiyappanahalli",
+      "entries": 9,
+      "exits": 9
+     }
+    },
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T18:45:00+05:30",
+     "data": {
+      "station_id": "kr_puram",
+      "entries": 9,
+      "exits": 9
+     }
+    },
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T18:45:00+05:30",
+     "data": {
+      "station_id": "whitefield",
+      "entries": 9,
+      "exits": 9
+     }
+    }
+   ]
+  },
+  "run": "r1"
+ }
+]
