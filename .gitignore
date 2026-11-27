@@ -26,3 +26,9 @@ test-results/
 *.md
 # Design reference (AI-generated template export), kept locally
 design/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
