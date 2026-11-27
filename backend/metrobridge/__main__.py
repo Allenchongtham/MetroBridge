@@ -6,7 +6,7 @@ import sys
 from metrobridge.common.config import load_settings
 from metrobridge.common.log import get_logger, setup_logging
 
-APPS = ("probe", "simulator", "demand", "gateway")
+APPS = ("probe", "simulator", "demand", "planner", "operations", "gateway")
 
 
 def main() -> int:

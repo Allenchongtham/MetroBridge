@@ -75,54 +75,43 @@
  },
  {
   "type": "pipeline-stats",
-  "ts": "2026-11-28T18:45:00+05:30",
+  "ts": "2026-11-28T20:47:00+05:30",
   "data": {
    "stage": "validate_trust",
-   "in_per_s": 12100.0,
-   "out_per_s": 12100.0,
-   "last_event_ts": "2026-11-28T18:45:00+05:30",
+   "in_per_s": 33398.9,
+   "out_per_s": 33159.2,
+   "last_event_ts": "2026-11-28T20:47:00+05:30",
    "sample_in": [
     {
      "type": "station-gate-counts",
-     "ts": "2026-11-28T18:45:00+05:30",
+     "ts": "2026-11-28T20:47:00+05:30",
      "data": {
       "station_id": "mg_road",
-      "entries": 31,
-      "exits": 25,
-      "dest_split": {
-       "Whitefield": 40,
-       "KR Puram": 25,
-       "Majestic": 20,
-       "Other": 15
-      }
+      "entries": 10,
+      "exits": 10
      }
     },
     {
      "type": "station-gate-counts",
-     "ts": "2026-11-28T18:45:00+05:30",
+     "ts": "2026-11-28T20:47:00+05:30",
      "data": {
       "station_id": "indiranagar",
-      "entries": 23,
-      "exits": 19,
-      "dest_split": {
-       "Majestic": 45,
-       "Magadi Road": 30,
-       "Other": 25
-      }
-     }
-    },
-    {
-     "type": "station-gate-counts",
-     "ts": "2026-11-28T18:45:00+05:30",
-     "data": {
-      "station_id": "baiyappanahalli",
       "entries": 9,
       "exits": 9
      }
     },
     {
      "type": "station-gate-counts",
-     "ts": "2026-11-28T18:45:00+05:30",
+     "ts": "2026-11-28T20:47:00+05:30",
+     "data": {
+      "station_id": "baiyappanahalli",
+      "entries": 10,
+      "exits": 10
+     }
+    },
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T20:47:00+05:30",
      "data": {
       "station_id": "kr_puram",
       "entries": 9,
@@ -131,45 +120,45 @@
     },
     {
      "type": "station-gate-counts",
-     "ts": "2026-11-28T18:45:00+05:30",
+     "ts": "2026-11-28T20:47:00+05:30",
      "data": {
       "station_id": "whitefield",
-      "entries": 9,
-      "exits": 9
+      "entries": 8,
+      "exits": 8
      }
     }
    ],
    "sample_out": [
     {
      "type": "station-gate-counts",
-     "ts": "2026-11-28T18:45:00+05:30",
+     "ts": "2026-11-28T20:47:00+05:30",
      "data": {
       "station_id": "mg_road",
-      "entries": 31,
-      "exits": 25
+      "entries": 10,
+      "exits": 10
      }
     },
     {
      "type": "station-gate-counts",
-     "ts": "2026-11-28T18:45:00+05:30",
+     "ts": "2026-11-28T20:47:00+05:30",
      "data": {
       "station_id": "indiranagar",
-      "entries": 23,
-      "exits": 19
-     }
-    },
-    {
-     "type": "station-gate-counts",
-     "ts": "2026-11-28T18:45:00+05:30",
-     "data": {
-      "station_id": "baiyappanahalli",
       "entries": 9,
       "exits": 9
      }
     },
     {
      "type": "station-gate-counts",
-     "ts": "2026-11-28T18:45:00+05:30",
+     "ts": "2026-11-28T20:47:00+05:30",
+     "data": {
+      "station_id": "baiyappanahalli",
+      "entries": 10,
+      "exits": 10
+     }
+    },
+    {
+     "type": "station-gate-counts",
+     "ts": "2026-11-28T20:47:00+05:30",
      "data": {
       "station_id": "kr_puram",
       "entries": 9,
@@ -178,14 +167,365 @@
     },
     {
      "type": "station-gate-counts",
-     "ts": "2026-11-28T18:45:00+05:30",
+     "ts": "2026-11-28T20:47:00+05:30",
      "data": {
       "station_id": "whitefield",
-      "entries": 9,
-      "exits": 9
+      "entries": 8,
+      "exits": 8
      }
     }
    ]
+  },
+  "run": "r1"
+ },
+ {
+  "type": "bus-pool",
+  "ts": "2026-11-28T18:25:30+05:30",
+  "data": {
+   "bus_id": "KA-01-F-1023",
+   "class": "spare",
+   "diversion_cost": "none",
+   "trusted": true,
+   "last_gps_ts": "2026-11-28T18:25:10+05:30",
+   "eta_min": {},
+   "reasons": [
+    "✓ Depot East spare: no route impact"
+   ],
+   "depot": "Depot East",
+   "load_pct": 0
+  },
+  "run": "r1"
+ },
+ {
+  "type": "corridor-demand",
+  "ts": "2026-11-28T18:33:00+05:30",
+  "data": {
+   "corridor_id": "S1",
+   "stops": [
+    "mg_road",
+    "kr_puram",
+    "whitefield"
+   ],
+   "waiting": 679,
+   "buses_needed": 5
+  },
+  "run": "r1"
+ },
+ {
+  "type": "deployment-plan",
+  "ts": "2026-11-28T18:33:00+05:30",
+  "data": {
+   "plan_id": "PLN-1",
+   "assignments": [
+    {
+     "bus_id": "KA-01-F-1044",
+     "corridor_id": "S1",
+     "eta_min": 3,
+     "reasons": [
+      "✓ Depot East spare: no route impact",
+      "✓ ETA 3 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-1023",
+     "corridor_id": "S1",
+     "eta_min": 4,
+     "reasons": [
+      "✓ Depot East spare: no route impact",
+      "✓ ETA 4 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-3388",
+     "corridor_id": "S1",
+     "eta_min": 1,
+     "reasons": [
+      "✓ Light route (20% full)",
+      "✓ ETA 1 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-2504",
+     "corridor_id": "S1",
+     "eta_min": 1,
+     "reasons": [
+      "✓ Trip ends nearby",
+      "✓ ETA 1 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-3501",
+     "corridor_id": "S1",
+     "eta_min": 3,
+     "reasons": [
+      "✓ Light route (24% full)",
+      "✓ ETA 3 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-1102",
+     "corridor_id": "S2",
+     "eta_min": 4,
+     "reasons": [
+      "✓ Depot Central spare: no route impact",
+      "✓ ETA 4 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-1109",
+     "corridor_id": "S2",
+     "eta_min": 4,
+     "reasons": [
+      "✓ Depot Central spare: no route impact",
+      "✓ ETA 4 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-2422",
+     "corridor_id": "S2",
+     "eta_min": 0,
+     "reasons": [
+      "✓ Trip ends nearby",
+      "✓ ETA 0 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-2210",
+     "corridor_id": "S2",
+     "eta_min": 1,
+     "reasons": [
+      "✓ Trip ends nearby",
+      "✓ ETA 1 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-2315",
+     "corridor_id": "S2",
+     "eta_min": 2,
+     "reasons": [
+      "✓ Trip ends nearby",
+      "✓ ETA 2 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-3412",
+     "corridor_id": "S2",
+     "eta_min": 16,
+     "reasons": [
+      "✓ Light route (30% full)",
+      "✓ ETA 16 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-1201",
+     "corridor_id": "S3",
+     "eta_min": 2,
+     "reasons": [
+      "✓ Depot West spare: no route impact",
+      "✓ ETA 2 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-3701",
+     "corridor_id": "S3",
+     "eta_min": 2,
+     "reasons": [
+      "✓ Light route (20% full)",
+      "✓ ETA 2 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-3602",
+     "corridor_id": "S3",
+     "eta_min": 2,
+     "reasons": [
+      "✓ Light route (28% full)",
+      "✓ ETA 2 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-2408",
+     "corridor_id": "S3",
+     "eta_min": 17,
+     "reasons": [
+      "✓ Trip ends nearby",
+      "✓ ETA 17 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-1051",
+     "corridor_id": "S4",
+     "eta_min": 3,
+     "reasons": [
+      "✓ Depot East spare: no route impact",
+      "✓ ETA 3 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-2611",
+     "corridor_id": "S4",
+     "eta_min": 1,
+     "reasons": [
+      "✓ Trip ends nearby",
+      "✓ ETA 1 min"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-2290",
+     "corridor_id": "S4",
+     "eta_min": 2,
+     "reasons": [
+      "✓ Trip ends nearby",
+      "✓ ETA 2 min"
+     ]
+    }
+   ],
+   "rejected": [
+    {
+     "bus_id": "KA-01-F-2730",
+     "reasons": [
+      "✗ Mid-trip, 55% full: kept on its route"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-0789",
+     "reasons": [
+      "⚠ GPS stale (11 min): excluded"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-0456",
+     "reasons": [
+      "✗ Route 201 is 95% full: protected"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-0472",
+     "reasons": [
+      "✗ Route 201 is 93% full: protected"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-0901",
+     "reasons": [
+      "✗ Route 500-D is 88% full: protected"
+     ]
+    },
+    {
+     "bus_id": "KA-01-F-0915",
+     "reasons": [
+      "✗ Route 500-D is 90% full: protected"
+     ]
+    }
+   ],
+   "impact": {
+    "est_clear_min": 55,
+    "protected_routes": [
+     "201",
+     "500-D"
+    ],
+    "spares_remaining": {
+     "Depot East": 0,
+     "Depot Central": 0,
+     "Depot West": 0
+    }
+   }
+  },
+  "run": "r1"
+ },
+ {
+  "type": "bus-assignments",
+  "ts": "2026-11-28T18:37:00+05:30",
+  "data": {
+   "bus_id": "KA-01-F-1044",
+   "corridor_id": "S1",
+   "status": "assigned"
+  },
+  "run": "r1"
+ },
+ {
+  "type": "shuttle-tracking",
+  "ts": "2026-11-28T18:37:10+05:30",
+  "data": {
+   "bus_id": "KA-01-F-1044",
+   "corridor_id": "S1",
+   "next_station": "kr_puram",
+   "eta_min": 3,
+   "delay_min": 0
+  },
+  "run": "r1"
+ },
+ {
+  "type": "passenger-info",
+  "ts": "2026-11-28T18:37:30+05:30",
+  "data": {
+   "station_id": "whitefield",
+   "lines": [
+    {
+     "corridor_id": "S1",
+     "to": "MG Road",
+     "gate": "Gate B",
+     "every_min": 14
+    }
+   ]
+  },
+  "run": "r1"
+ },
+ {
+  "type": "shuttle-boardings",
+  "ts": "2026-11-28T18:37:35+05:30",
+  "data": {
+   "bus_id": "KA-01-F-3701",
+   "station_id": "magadi_road",
+   "boarded": 80
+  },
+  "run": "r1"
+ },
+ {
+  "type": "escalations",
+  "ts": "2026-11-28T18:38:50+05:30",
+  "data": {
+   "escalation_id": "ESC-1",
+   "rule": "crowding_threshold",
+   "station_id": "mg_road",
+   "level": "critical",
+   "message": "MG Road crowding above safe level (~2,397). Request crowd control."
+  },
+  "run": "r1"
+ },
+ {
+  "type": "rebalance-suggestions",
+  "ts": "2026-11-28T19:11:30+05:30",
+  "data": {
+   "suggestion_id": "REB-1",
+   "from": "S3",
+   "to": "S1",
+   "bus_ids": [
+    "KA-01-F-1201",
+    "KA-01-F-3701"
+   ],
+   "reason": "Majestic is clearing (~109 left). Move 2 buses S3 → S1; MG Road still has ~2,126."
+  },
+  "run": "r1"
+ },
+ {
+  "type": "incident-summary",
+  "ts": "2026-11-28T20:40:10+05:30",
+  "data": {
+   "incident_id": "INC-1128-01",
+   "start": "2026-11-28T18:30:00+05:30",
+   "end": "2026-11-28T20:40:10+05:30",
+   "peak_stranded": 6414,
+   "moved": 9488,
+   "avg_wait_min": 25,
+   "time_to_plan_min": 7,
+   "buses_used": {
+    "spare": 6,
+    "light": 5,
+    "finishing": 7
+   },
+   "busy_routes_affected": 0,
+   "rebalances": 0
   },
   "run": "r1"
  }

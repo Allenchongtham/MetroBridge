@@ -66,5 +66,17 @@ class Loop:
                 self.world.emit_bus_status()
             self._deliver()
             for t in self.transforms:
+                before = len(t.pub.sent)
                 t.on_tick()
+                self.raw.extend((o, v) for o, v in t.pub.sent[before:] if o not in ("ui-events", "pipeline-stats"))
             self._deliver()
+
+    def action(self, action: str, **payload: Any) -> None:
+        """A controller click arriving on `controller-actions` (as the gateway writes it)."""
+        rec = {"action": action, "payload": payload, "run": self.run}
+        for t in self.transforms:
+            if "controller-actions" in t.inputs:
+                before = len(t.pub.sent)
+                t.accept("controller-actions", rec)
+                self.raw.extend((o, v) for o, v in t.pub.sent[before:] if o not in ("ui-events", "pipeline-stats"))
+        self._deliver()

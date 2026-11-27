@@ -4,22 +4,25 @@
 import json
 from pathlib import Path
 
-from metrobridge.demand.app import Demand
-from tests.harness import SETTINGS, Loop, Recorder
+from tests.test_operations import approved
 
 FIXTURE = Path(__file__).parent / "fixtures" / "ui_samples.json"
+EXPECTED = {
+    "metro-status", "bus-telemetry", "station-gate-counts", "station-demand", "disruption-impact",
+    "deploy-decision", "bus-pool", "corridor-demand", "deployment-plan", "bus-assignments",
+    "shuttle-tracking", "shuttle-boardings", "passenger-info", "escalations", "rebalance-suggestions",
+    "incident-summary", "pipeline-stats",
+}
 
 
 def test_write_ui_samples():
-    apps = [Demand(SETTINGS, Recorder())]
-    loop = Loop("main_disruption", apps)
-    loop.run_for(20)
-    for a in apps:
-        a.flush_stats()
+    loop, _, _ = approved()
+    loop.run_for(130)
     samples: dict[str, dict] = {}
-    for a in apps:
-        for topic, env in a.pub.sent:
+    for t in loop.transforms:
+        t.flush_stats()
+        for topic, env in t.pub.sent:
             if topic in ("ui-events", "pipeline-stats"):
                 samples.setdefault(env["type"], env)
     FIXTURE.write_text(json.dumps(list(samples.values()), indent=1, ensure_ascii=False))
-    assert {"metro-status", "station-demand", "deploy-decision", "pipeline-stats"} <= samples.keys()
+    assert EXPECTED <= samples.keys(), EXPECTED - samples.keys()

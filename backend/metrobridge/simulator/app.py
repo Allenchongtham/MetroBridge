@@ -31,11 +31,13 @@ class Simulator:
         self.seed = settings.sim_seed
         self.scenario_id = settings.scenario if settings.scenario in SCENARIOS else "main_disruption"
         self.playing = True
+        self.plan_waiting = False  # a plan awaits the controller: run at 1× (like the mock)
         self.counts: dict[str, int] = {}
         self.new_run()
 
     def new_run(self) -> None:
         self.run = uuid.uuid4().hex[:8]
+        self.plan_waiting = False
         self.world = World(SCENARIOS[self.scenario_id], self.seed, self._emit)
         log.info("new run %s: scenario=%s seed=%d speed=%gx start=%s",
                  self.run, self.scenario_id, self.seed, self.speed, self.world.now_iso)
@@ -50,6 +52,14 @@ class Simulator:
     # ------------------------------------------------------------ commands
 
     def handle(self, topic: str, rec: dict[str, Any]) -> None:
+        if topic.endswith("plans"):
+            if rec.get("run") == self.run:
+                status = (rec.get("data") or {}).get("status")
+                if (status == "pending") != self.plan_waiting:
+                    self.plan_waiting = status == "pending"
+                    log.info("plan %s %s: running at %s", rec["data"].get("plan_id"), status,
+                             "1x until it is decided" if self.plan_waiting else f"{self.speed:g}x")
+            return
         if topic.endswith("dispatch"):
             if rec.get("run") in (None, self.run):
                 self.world.handle_dispatch(rec.get("data", {}))
@@ -88,14 +98,14 @@ class Simulator:
 
     def tick(self, real_dt: float) -> None:
         if self.playing:
-            self.world.step(real_dt * self.speed)
+            self.world.step(real_dt * (1.0 if self.plan_waiting else self.speed))
 
 
 def run(settings: Settings) -> int:
     pub = Publisher(settings, log)
     sim = Simulator(settings, pub)
     consumer = make_consumer(settings, "simulator", offset_reset="latest")
-    consumer.subscribe([settings.topic("demo-control"), settings.topic("dispatch")])
+    consumer.subscribe([settings.topic(t) for t in ("demo-control", "dispatch", "plans")])
 
     last = time.monotonic()
     due = {"fast": last, "slow": last, "static": last + STATIC_S, "log": last + LOG_S}

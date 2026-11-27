@@ -38,6 +38,7 @@ STATE_KEYS: dict[str, tuple[str, ...]] = {
     "pipeline-stats": ("stage",),
     "disruption-impact": (),
     "deploy-decision": (),
+    "shuttle-boardings": ("bus_id", "station_id"),  # cached as a running total, see Hub.accept
 }
 MAX_EVENTS = 300
 ACTION_TOPICS = {
@@ -71,8 +72,15 @@ class Hub:
             self.events = 0
         env = {"type": env.get("type"), "ts": env.get("ts"), "data": env.get("data")}
         key = self._key(env)
+        cached = env
+        if env["type"] == "shuttle-boardings":
+            # Boardings are increments. Cache a running total per bus + station so a browser
+            # that joins late still adds up to the true number of people moved.
+            prev = self.cache.get(key)
+            total = (prev["data"]["boarded"] if prev else 0) + int((env["data"] or {}).get("boarded", 0))
+            cached = {**env, "data": {**env["data"], "boarded": total}}
         self.cache.pop(key, None)
-        self.cache[key] = env
+        self.cache[key] = cached
         if key.startswith("event:"):
             self.events += 1
             if self.events > MAX_EVENTS:
