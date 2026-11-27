@@ -157,6 +157,9 @@ export function applyEnvelope(state: ControlRoomState, env: Envelope): void {
     case 'incident-summary':
       state.summary = env.data;
       state.incident.phase = 'resolved';
+      // Buses were used, so the plan ran (a browser that joined late never saw the approval).
+      if (state.plan && state.plan.status !== 'rejected' && Object.values(env.data.buses_used).some((n) => n > 0))
+        state.plan.status = 'approved';
       // Suggestions still open when the incident ends are moot.
       for (const sg of Object.values(state.suggestions)) {
         if (sg.status === 'pending') {
@@ -381,7 +384,8 @@ function onBusAssignment(state: ControlRoomState, a: EnvelopeData<'bus-assignmen
   const plan = state.plan;
   if (
     plan &&
-    (a.status === 'assigned' || a.status === 'en_route') &&
+    // any live status counts: a browser that joins late only gets each bus's latest state
+    a.status !== 'released' &&
     plan.status !== 'approved' &&
     plan.assignments.some((x) => x.bus_id === a.bus_id)
   ) {

@@ -67,7 +67,10 @@ export class LiveStream implements DataStream {
     }
     this.socket = socket;
 
+    // Every handler ignores a socket that is no longer the current one (e.g. the one React
+    // StrictMode opened and closed on its first mount), so messages are never delivered twice.
     socket.onopen = () => {
+      if (this.socket !== socket) return;
       this.backoffMs = MIN_BACKOFF_MS;
       this.setStatus('live');
       const pending = this.outbox.splice(0);
@@ -75,6 +78,7 @@ export class LiveStream implements DataStream {
     };
 
     socket.onmessage = (event) => {
+      if (this.socket !== socket) return;
       let raw: unknown;
       try {
         raw = JSON.parse(String(event.data));
@@ -87,6 +91,7 @@ export class LiveStream implements DataStream {
     };
 
     socket.onclose = () => {
+      if (this.socket !== socket) return;
       this.socket = null;
       if (this.closedByUser) return;
       this.setStatus('reconnecting', 'Live data paused; reconnecting');
