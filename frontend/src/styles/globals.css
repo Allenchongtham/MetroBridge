@@ -1,0 +1,251 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+@import '@fontsource/noto-sans-kannada/400.css';
+@import '@fontsource/noto-sans-kannada/600.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import 'leaflet/dist/leaflet.css';
+@import './tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    /* Noto Sans Kannada only loads for Kannada characters (unicode-range). */
+    font-family: 'Inter', 'Noto Sans Kannada', system-ui, sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-size: 14px;
+    line-height: 1.45;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+  html.light :focus-visible {
+    outline-color: #0e7490;
+  }
+  kbd {
+    font-family: 'JetBrains Mono', 'Noto Sans Kannada', monospace;
+  }
+}
+
+@layer components {
+  .card-elevated {
+    background-color: var(--bg-elevated);
+    box-shadow: var(--panel-shadow);
+  }
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-wider text-sec;
+  }
+  .btn-ghost {
+    @apply cursor-pointer rounded-md border border-line bg-elevated text-xs font-medium text-pri transition-colors hover:border-cyan-500/50;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Motion (brief 6.6) */
+@keyframes pulseDot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+.pulse-critical {
+  animation: pulseDot 1.5s ease-in-out infinite;
+}
+
+@keyframes flashRow {
+  0% {
+    background-color: rgba(6, 182, 212, 0.25);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+.event-flash {
+  animation: flashRow 0.6s ease-out;
+}
+
+@keyframes flowDot {
+  0% {
+    transform: translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(28px);
+    opacity: 0;
+  }
+}
+.pipeline-dot {
+  animation: flowDot 1.4s linear infinite;
+}
+
+@keyframes ringPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* Leaflet overrides */
+.leaflet-container {
+  background: var(--bg-base) !important;
+  font-family: 'Inter', 'Noto Sans Kannada', sans-serif !important;
+}
+.station-label-tooltip {
+  background: var(--bg-elevated) !important;
+  border: 1px solid var(--border-default) !important;
+  color: var(--text-primary) !important;
+  border-radius: 6px !important;
+  padding: 2px 7px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+  white-space: nowrap !important;
+}
+.station-label-tooltip::before {
+  display: none !important;
+}
+.map-div-icon {
+  background: transparent;
+  border: none;
+}
+/* Smooth bus movement between GPS updates (disabled while Leaflet animates a zoom) */
+.bus-marker {
+  transition: transform 1.2s linear;
+  /* Own compositor layer: gliding markers move without repainting the map. */
+  will-change: transform;
+}
+.leaflet-zoom-anim .bus-marker,
+.leaflet-dragging .bus-marker {
+  transition: none;
+}
+.station-pulse-ring {
+  animation: ringPulse 1.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-critical,
+  .pipeline-dot,
+  .event-flash,
+  .station-pulse-ring {
+    animation: none !important;
+  }
+  .bus-marker {
+    transition: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Light theme: the template's -300/-400 accent text is tuned for dark panels. On white it
+ * falls below 4.5:1 contrast, so map those utilities to darker shades.
+ */
+html.light .text-amber-300,
+html.light .text-amber-400 {
+  color: #b45309;
+}
+html.light .text-red-300,
+html.light .text-red-400 {
+  color: #b91c1c;
+}
+html.light .text-emerald-300,
+html.light .text-emerald-400 {
+  color: #047857;
+}
+html.light .text-cyan-300,
+html.light .text-cyan-400 {
+  color: #0e7490;
+}
+html.light .text-blue-400 {
+  color: #1d4ed8;
+}
+html.light .text-purple-300,
+html.light .text-purple-400 {
+  color: #6d28d9;
+}
+html.light .text-gray-300,
+html.light .text-gray-400 {
+  color: #4b5563;
+}
+html.light .text-teal-300,
+html.light .text-teal-400 {
+  color: #0f766e;
+}
+
+/*
+ * Minimum 32 × 32 px click target (brief 13) without changing the visual size: every button gets
+ * an invisible hit area centred on it. Inputs and selects are sized to 32 px directly.
+ */
+@layer base {
+  :where(button, summary, [role='tab']):not(.leaflet-container *) {
+    position: relative;
+  }
+  :where(select, input:not([type='checkbox'], [type='radio'])) {
+    min-height: 32px;
+  }
+  :where(button, summary, [role='tab']):not(.leaflet-container *)::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 32px);
+    height: max(100%, 32px);
+    transform: translate(-50%, -50%);
+  }
+}
+.leaflet-control-zoom a {
+  width: 32px !important;
+  height: 32px !important;
+  line-height: 32px !important;
+}

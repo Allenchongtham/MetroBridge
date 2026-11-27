@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+coverage/
+*.tsbuildinfo
+
+# Test artifacts
+playwright-report/
+test-results/
+
+# Environment (never commit secrets or Condense credentials)
+.env
+.env.*
+!.env.example
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*:Zone.Identifier
+*.log
+
+# Working notes stay local; only the final README goes to GitHub (force-add it at the end)
+*.md
+# Design reference (AI-generated template export), kept locally
+design/

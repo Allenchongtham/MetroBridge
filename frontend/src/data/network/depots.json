@@ -1,0 +1,5 @@
+[
+  { "id": "depot_west", "name": "Depot West", "lat": 12.969, "lng": 77.5425, "spares": 1 },
+  { "id": "depot_central", "name": "Depot Central", "lat": 12.9595, "lng": 77.596, "spares": 2 },
+  { "id": "depot_east", "name": "Depot East", "lat": 12.9935, "lng": 77.6635, "spares": 3 }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "magadi_road",
+    "name": "Magadi Road",
+    "nameKn": "ಮಾಗಡಿ ರಸ್ತೆ",
+    "lat": 12.9757,
+    "lng": 77.5552,
+    "capacity": 1200
+  },
+  {
+    "id": "majestic",
+    "name": "Majestic",
+    "nameKn": "ಮೆಜೆಸ್ಟಿಕ್",
+    "lat": 12.9757,
+    "lng": 77.5728,
+    "capacity": 2500
+  },
+  {
+    "id": "cubbon_park",
+    "name": "Cubbon Park",
+    "nameKn": "ಕಬ್ಬನ್ ಪಾರ್ಕ್",
+    "lat": 12.981,
+    "lng": 77.597,
+    "capacity": 1200
+  },
+  {
+    "id": "mg_road",
+    "name": "MG Road",
+    "nameKn": "ಎಂ.ಜಿ. ರಸ್ತೆ",
+    "lat": 12.9755,
+    "lng": 77.6066,
+    "capacity": 2800
+  },
+  {
+    "id": "indiranagar",
+    "name": "Indiranagar",
+    "nameKn": "ಇಂದಿರಾನಗರ",
+    "lat": 12.9784,
+    "lng": 77.6386,
+    "capacity": 2200
+  },
+  {
+    "id": "baiyappanahalli",
+    "name": "Baiyappanahalli",
+    "nameKn": "ಬೈಯಪ್ಪನಹಳ್ಳಿ",
+    "lat": 12.9907,
+    "lng": 77.6525,
+    "capacity": 1800
+  },
+  {
+    "id": "kr_puram",
+    "name": "KR Puram",
+    "nameKn": "ಕೆ.ಆರ್. ಪುರಂ",
+    "lat": 13.0007,
+    "lng": 77.6776,
+    "capacity": 2000
+  },
+  {
+    "id": "whitefield",
+    "name": "Whitefield",
+    "nameKn": "ವೈಟ್‌ಫೀಲ್ಡ್",
+    "lat": 12.9956,
+    "lng": 77.7577,
+    "capacity": 2400
+  }
+]

@@ -1,0 +1,198 @@
+[
+  {
+    "id": "KA-01-F-1023",
+    "class": "spare",
+    "depot": "depot_east",
+    "loadPct": 0,
+    "lat": 12.992,
+    "lng": 77.661
+  },
+  {
+    "id": "KA-01-F-1044",
+    "class": "spare",
+    "depot": "depot_east",
+    "loadPct": 0,
+    "lat": 12.9942,
+    "lng": 77.6655
+  },
+  {
+    "id": "KA-01-F-1051",
+    "class": "spare",
+    "depot": "depot_east",
+    "loadPct": 0,
+    "lat": 12.9928,
+    "lng": 77.6648
+  },
+  {
+    "id": "KA-01-F-1102",
+    "class": "spare",
+    "depot": "depot_central",
+    "loadPct": 0,
+    "lat": 12.961,
+    "lng": 77.5965
+  },
+  {
+    "id": "KA-01-F-1109",
+    "class": "spare",
+    "depot": "depot_central",
+    "loadPct": 0,
+    "lat": 12.9588,
+    "lng": 77.5952
+  },
+  {
+    "id": "KA-01-F-1201",
+    "class": "spare",
+    "depot": "depot_west",
+    "loadPct": 0,
+    "lat": 12.97,
+    "lng": 77.546
+  },
+
+  {
+    "id": "KA-01-F-2210",
+    "class": "finishing",
+    "route": "500",
+    "loadPct": 18,
+    "lat": 12.9772,
+    "lng": 77.6145
+  },
+  {
+    "id": "KA-01-F-2290",
+    "class": "finishing",
+    "route": "500",
+    "loadPct": 22,
+    "lat": 12.9855,
+    "lng": 77.648
+  },
+  {
+    "id": "KA-01-F-2315",
+    "class": "finishing",
+    "route": "500",
+    "loadPct": 15,
+    "lat": 12.9765,
+    "lng": 77.621
+  },
+  {
+    "id": "KA-01-F-2408",
+    "class": "finishing",
+    "route": "500",
+    "loadPct": 25,
+    "lat": 12.979,
+    "lng": 77.632
+  },
+  {
+    "id": "KA-01-F-2422",
+    "class": "finishing",
+    "route": "500",
+    "loadPct": 12,
+    "lat": 12.976,
+    "lng": 77.584
+  },
+  {
+    "id": "KA-01-F-2504",
+    "class": "finishing",
+    "route": "500",
+    "loadPct": 19,
+    "lat": 12.9758,
+    "lng": 77.578
+  },
+  {
+    "id": "KA-01-F-2611",
+    "class": "finishing",
+    "route": "500",
+    "loadPct": 16,
+    "lat": 12.989,
+    "lng": 77.653
+  },
+  {
+    "id": "KA-01-F-2730",
+    "class": "finishing",
+    "route": "500",
+    "loadPct": 55,
+    "lat": 12.9962,
+    "lng": 77.668
+  },
+
+  {
+    "id": "KA-01-F-3388",
+    "class": "light",
+    "route": "335",
+    "loadPct": 20,
+    "lat": 12.9825,
+    "lng": 77.628
+  },
+  {
+    "id": "KA-01-F-3412",
+    "class": "light",
+    "route": "335",
+    "loadPct": 30,
+    "lat": 12.991,
+    "lng": 77.69
+  },
+  {
+    "id": "KA-01-F-3501",
+    "class": "light",
+    "route": "335",
+    "loadPct": 24,
+    "lat": 12.977,
+    "lng": 77.619
+  },
+  {
+    "id": "KA-01-F-3602",
+    "class": "light",
+    "route": "410",
+    "loadPct": 28,
+    "lat": 12.976,
+    "lng": 77.562
+  },
+  {
+    "id": "KA-01-F-3701",
+    "class": "light",
+    "route": "410",
+    "loadPct": 20,
+    "lat": 12.9795,
+    "lng": 77.585
+  },
+  {
+    "id": "KA-01-F-0789",
+    "class": "light",
+    "route": "410",
+    "loadPct": 30,
+    "lat": 12.9795,
+    "lng": 77.588,
+    "staleGps": true
+  },
+
+  {
+    "id": "KA-01-F-0456",
+    "class": "busy",
+    "route": "201",
+    "loadPct": 95,
+    "lat": 12.974,
+    "lng": 77.604
+  },
+  {
+    "id": "KA-01-F-0472",
+    "class": "busy",
+    "route": "201",
+    "loadPct": 93,
+    "lat": 12.966,
+    "lng": 77.594
+  },
+  {
+    "id": "KA-01-F-0901",
+    "class": "busy",
+    "route": "500-D",
+    "loadPct": 88,
+    "lat": 12.981,
+    "lng": 77.633
+  },
+  {
+    "id": "KA-01-F-0915",
+    "class": "busy",
+    "route": "500-D",
+    "loadPct": 90,
+    "lat": 12.992,
+    "lng": 77.642
+  }
+]
