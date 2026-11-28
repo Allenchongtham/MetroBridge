@@ -23,3 +23,15 @@ def test_new_run_clears_replay():
     hub.accept(env("station-demand", {"station_id": "mg_road", "waiting_est": 10}))
     hub.accept(env("metro-status", {"line": "purple", "status": "normal"}, run="r2"))
     assert len(hub.snapshot()) == 1
+
+
+def test_replay_keeps_first_seen_order():
+    hub = Hub()
+    metro = {"line": "Purple Line", "status": "suspended", "from": "magadi_road", "to": "mg_road"}
+    hub.accept(env("metro-status", metro))
+    hub.accept(env("deploy-decision", {"incident_id": "INC-1", "decision": "deploy", "reasons": []}))
+    hub.accept(env("deployment-plan", {"plan_id": "PLN-1"}))
+    hub.accept(env("metro-status", metro))  # periodic re-send must not move behind the plan
+    import json
+    order = [json.loads(x)["type"] for x in hub.snapshot()]
+    assert order == ["metro-status", "deploy-decision", "deployment-plan"]

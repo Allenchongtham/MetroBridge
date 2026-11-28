@@ -79,7 +79,8 @@ class Hub:
             prev = self.cache.get(key)
             total = (prev["data"]["boarded"] if prev else 0) + int((env["data"] or {}).get("boarded", 0))
             cached = {**env, "data": {**env["data"], "boarded": total}}
-        self.cache.pop(key, None)
+        # Updating a key keeps its first position: a late browser replays in the order things
+        # happened (metro suspended → decision → plan), not in the order they last changed.
         self.cache[key] = cached
         if key.startswith("event:"):
             self.events += 1
