@@ -16,6 +16,7 @@ class Step:
     at_min: float
     run: Callable[[Any], None]
     # "start": minutes after scenario start · "dispatch": minutes after the first bus was dispatched
+    # · "plan": minutes after the first plan started waiting for the controller
     anchor: str = "start"
 
 
@@ -84,11 +85,12 @@ SCENARIOS: dict[str, Scenario] = {
         **{
             **MAIN.__dict__,
             "id": "stale_bus",
-            "steps": [*MAIN.steps, Step("gps-freeze", 12, lambda w: w.freeze_gps("KA-01-F-3501"))],
+            # ~30 s after the plan appears (the clock runs at 1× while the plan awaits approval).
+            "steps": [*MAIN.steps, Step("gps-freeze", 0.5, lambda w: w.freeze_gps("KA-01-F-3501"), anchor="plan")],
             "demo_start": ["skip_to_plan"],
         }
     ),
-    "rebalance": Scenario(**{**MAIN.__dict__, "id": "rebalance", "demo_start": ["skip_to_live"]}),
+    "rebalance": Scenario(**{**MAIN.__dict__, "id": "rebalance", "demo_start": ["skip_to_rebalance"]}),
     "recovery": Scenario(**{**MAIN.__dict__, "id": "recovery", "demo_start": ["skip_to_live", "restore_metro"]}),
     "idle": Scenario("idle", "All normal", "2026-11-28", "18:20:00"),
 }

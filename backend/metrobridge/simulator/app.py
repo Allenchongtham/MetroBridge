@@ -32,12 +32,14 @@ LOG_S = 10.0
 TURBO_SPEED = 60.0  # autopilot speed while skipping ahead
 GOAL_TIMEOUT_MIN = 90  # give up on a goal after this many simulated minutes (e.g. no plan in a glitch)
 LIVE_AFTER_DISPATCH_MIN = 16  # "Live": delay alert (14 min) and rebalance window (15 min) have started
+REBALANCE_LEAD_MIN = 33  # the first rebalance suggestion comes ~35 min after dispatch (seed 2026)
 SERVICE_BEFORE_RESTORE_MIN = 20  # "Summary": shuttles run this long, then the metro comes back
 SUMMARY_AFTER_CLEAR_MIN = 5  # operations writes the summary 4 min after queues clear
 SUMMARY_AFTER_RESTORE_MAX_MIN = 26  # ... or 25 min after the restore at the latest
 SKIPS: dict[str, list[tuple[str, float]]] = {
     "skip_to_plan": [("plan", 0)],
     "skip_to_live": [("plan", 0), ("approve", 0), ("after_dispatch", LIVE_AFTER_DISPATCH_MIN)],
+    "skip_to_rebalance": [("plan", 0), ("approve", 0), ("after_dispatch", REBALANCE_LEAD_MIN)],
     "skip_to_summary": [("plan", 0), ("approve", 0), ("after_dispatch", SERVICE_BEFORE_RESTORE_MIN),
                         ("trigger:restore_metro", 0), ("summary", 0)],
 }
@@ -82,6 +84,8 @@ class Simulator:
             if rec.get("run") == self.run:
                 status = (rec.get("data") or {}).get("status")
                 self.plan_id = (rec.get("data") or {}).get("plan_id") or self.plan_id
+                if status == "pending" and self.world.plan_ready_ms is None:
+                    self.world.plan_ready_ms = self.world.now_ms
                 if (status == "pending") != self.plan_waiting:
                     self.plan_waiting = status == "pending"
                     log.info("plan %s %s: running at %s", rec["data"].get("plan_id"), status,

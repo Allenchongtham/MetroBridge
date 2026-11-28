@@ -80,6 +80,7 @@ class World:
         self.metro: dict[str, Any] = {"status": "normal", "line": METRO_LINE_NAME}
         self.restored_ms: float | None = None
         self.first_dispatch_ms: float | None = None
+        self.plan_ready_ms: float | None = None  # set by the simulator when a plan first waits
         self.fired: set[str] = set()
         self.stations = {s["id"]: StationSim(s["id"]) for s in stations()}
         self.buses = [self._create_bus(r) for r in fleet()]
@@ -109,7 +110,12 @@ class World:
         for step in self.scenario.steps:
             if step.id in self.fired:
                 continue
-            due = since_dispatch >= step.at_min if step.anchor == "dispatch" else elapsed >= step.at_min
+            if step.anchor == "dispatch":
+                due = since_dispatch >= step.at_min
+            elif step.anchor == "plan":
+                due = self.plan_ready_ms is not None and (self.now_ms - self.plan_ready_ms) / 60000 >= step.at_min
+            else:
+                due = elapsed >= step.at_min
             if due:
                 self.fired.add(step.id)
                 step.run(self)

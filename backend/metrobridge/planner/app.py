@@ -69,7 +69,9 @@ class Planner(Transform):
             if bus.pos is None and isinstance(d.get("lat"), (int, float)):
                 bus.pos = (d["lat"], d["lng"])
             try:
-                bus.last_gps_ms = max(bus.last_gps_ms, parse_ms(d["last_gps_ts"]))
+                # The bus's own report of its last fix (in order per bus): an older value means
+                # GPS has stopped, so take it as is.
+                bus.last_gps_ms = parse_ms(d["last_gps_ts"])
             except (KeyError, ValueError, TypeError):
                 pass
         elif topic == "bus-telemetry":

@@ -142,3 +142,27 @@ def test_reset_cancels_a_running_skip():
         p.step()
     p.control(action="reset", scenario="idle", speed=10)
     assert not p.sim.goals and p.sim.effective_speed == 10.0
+
+
+def test_stale_bus_freezes_soon_after_the_plan_and_is_swapped_out():
+    p = Pipeline()
+    p.control(action="reset", scenario="stale_bus", speed=10)
+    p.until_autopilot_done()
+    first = p.ui("deployment-plan")[-1]
+    assert "KA-01-F-3501" in {a["bus_id"] for a in first["assignments"]}
+    for _ in range(int(60 / REAL_STEP_S)):  # one real minute at 1× (plan waiting)
+        p.step()
+    latest = p.ui("deployment-plan")[-1]
+    assert "KA-01-F-3501" not in {a["bus_id"] for a in latest["assignments"]}
+    assert len(latest["assignments"]) == 17  # dropped, not replaced: the controller sees the change
+    assert "GPS stale" in {r["bus_id"]: r["reasons"][0] for r in latest["rejected"]}["KA-01-F-3501"]
+
+
+def test_rebalance_scenario_lands_just_before_the_suggestion():
+    p = Pipeline()
+    p.control(action="reset", scenario="rebalance", speed=10)
+    p.until_autopilot_done()
+    assert not p.ui("rebalance-suggestions")
+    for _ in range(int(30 / REAL_STEP_S)):  # 30 real seconds at 10×
+        p.step()
+    assert p.ui("rebalance-suggestions")

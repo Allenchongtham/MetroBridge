@@ -78,8 +78,8 @@
   "ts": "2026-11-28T20:47:00+05:30",
   "data": {
    "stage": "validate_trust",
-   "in_per_s": 37797.1,
-   "out_per_s": 37525.8,
+   "in_per_s": 22442.8,
+   "out_per_s": 22281.7,
    "last_event_ts": "2026-11-28T20:47:00+05:30",
    "sample_in": [
     {
@@ -459,14 +459,13 @@
   "type": "passenger-info",
   "ts": "2026-11-28T18:37:30+05:30",
   "data": {
-   "station_id": "magadi_road",
+   "station_id": "whitefield",
    "lines": [
     {
-     "corridor_id": "S3",
-     "to": "Majestic",
-     "gate": "Gate C",
-     "every_min": 3,
-     "next_min": 0
+     "corridor_id": "S1",
+     "to": "MG Road",
+     "gate": "Gate B",
+     "every_min": 14
     }
    ]
   },
