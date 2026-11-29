@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1120" viewBox="0 0 1840 1120" font-family="Inter, DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3a3a44"/></marker>
+    <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#e5484d"/></marker>
+    <style>
+      .t{font-size:15px;fill:#1d1d1f}
+      .s{font-size:13px;fill:#5b5b66}
+      .h{font-size:18px;font-weight:700;fill:#1d1d1f}
+      .tag{font-size:12px;font-weight:700}
+      .mono{font-family:'JetBrains Mono','DejaVu Sans Mono',monospace;font-size:12.5px;fill:#1d1d1f}
+      .fl{stroke:#3a3a44;stroke-width:2;fill:none;marker-end:url(#a)}
+      .fb{stroke:#e5484d;stroke-width:2;fill:none;stroke-dasharray:7 5;marker-end:url(#r)}
+      .lab{font-size:13px;font-weight:600;fill:#3a3a44}
+      .labr{font-size:13px;font-weight:600;fill:#c0262d}
+    </style>
+  </defs>
+  <rect width="1840" height="1120" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="40" y="52" font-size="28" font-weight="800" fill="#1d1d1f">MetroBridge · architecture on Condense</text>
+  <text x="40" y="80" class="s" font-size="15">Five connectors from one Python image (APP picks the role). All Kafka topics and consumer groups are prefixed glitch_. Every rule uses event time (sim_ts in the payload).</text>
+
+  <!-- Simulated sensors -->
+  <rect x="30" y="120" width="300" height="600" rx="14" fill="#f2f2f4" stroke="#9a9aa8" stroke-dasharray="6 5"/>
+  <text x="50" y="150" class="h" fill="#5b5b66">SIMULATED SENSORS</text>
+  <text x="50" y="171" class="s">synthetic data only</text>
+  <rect x="50" y="190" width="260" height="330" rx="10" fill="#ffffff" stroke="#9a9aa8"/>
+  <text x="68" y="220" class="h">simulator</text>
+  <rect x="68" y="232" width="74" height="22" rx="5" fill="#f97316"/><text x="77" y="248" class="tag" fill="#fff">INPUT</text>
+  <text x="68" y="280" class="t">Publishes what real sensors</text>
+  <text x="68" y="299" class="t">would report:</text>
+  <text x="68" y="326" class="t">• ticket-gate entries / exits</text>
+  <text x="68" y="349" class="t">• bus GPS (lat, lng, speed)</text>
+  <text x="68" y="372" class="t">• bus status, load, last fix</text>
+  <text x="68" y="395" class="t">• bus passenger counters</text>
+  <text x="68" y="418" class="t">• metro line status + fault</text>
+  <text x="68" y="441" class="t">• depot stock</text>
+  <text x="68" y="474" class="s">Obeys dispatch commands, so</text>
+  <text x="68" y="492" class="s">simulated buses drive the plan.</text>
+  <text x="50" y="560" class="s" font-weight="700">In a real deployment, replaced by:</text>
+  <text x="50" y="582" class="s">• BMTC bus GPS (AIS-140 trackers)</text>
+  <text x="50" y="602" class="s">• Namma Metro ticket-gate counts</text>
+  <text x="50" y="622" class="s">• BMRCL line-status feed</text>
+  <text x="50" y="652" class="s">Nothing else in the pipeline</text>
+  <text x="50" y="670" class="s">would change.</text>
+
+  <!-- Condense region -->
+  <rect x="370" y="120" width="1170" height="860" rx="16" fill="#f4f8ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="392" y="152" class="h" fill="#1d4ed8">CONDENSE (Zeliot) · managed Kafka · 13 topics · Hackathon cluster</text>
+
+  <!-- sensor topics band -->
+  <rect x="392" y="172" width="870" height="56" rx="10" fill="#1d1d1f"/>
+  <text x="410" y="196" font-size="13" font-weight="700" fill="#ffffff">SENSOR TOPICS</text>
+  <text x="410" y="216" class="mono" fill="#e6e6ea" style="fill:#e6e6ea">metro-status · gate-counts · bus-telemetry · bus-status · boardings · depots</text>
+  <path class="fl" d="M310 200 L390 200"/>
+
+  <!-- down arrows from band -->
+  <path class="fl" d="M520 228 L520 298"/>
+  <path class="fl" d="M820 228 L820 298"/>
+  <path class="fl" d="M1120 228 L1120 298"/>
+
+  <!-- demand -->
+  <rect x="400" y="300" width="240" height="300" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="418" y="330" class="h">demand-t</text>
+  <rect x="418" y="342" width="94" height="22" rx="5" fill="#0ea5e9"/><text x="426" y="358" class="tag" fill="#fff">TRANSFORM</text>
+  <text x="418" y="392" class="mono">validate_trust</text>
+  <text x="418" y="414" class="mono">affected_stations</text>
+  <text x="418" y="436" class="mono">demand_windows</text>
+  <text x="418" y="458" class="mono">deploy_decision</text>
+  <text x="418" y="492" class="s">Gate counts → stranded</text>
+  <text x="418" y="510" class="s">estimate per station.</text>
+  <text x="418" y="532" class="s">Deploy / standby / none</text>
+  <text x="418" y="550" class="s">(waits 3 sim-min; none</text>
+  <text x="418" y="568" class="s">if fault &lt; 20 min).</text>
+
+  <!-- planner -->
+  <rect x="700" y="300" width="240" height="300" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="718" y="330" class="h">planner-t</text>
+  <rect x="718" y="342" width="94" height="22" rx="5" fill="#0ea5e9"/><text x="726" y="358" class="tag" fill="#fff">TRANSFORM</text>
+  <text x="718" y="392" class="mono">bus_pool</text>
+  <text x="718" y="414" class="mono">corridor_planner</text>
+  <text x="718" y="436" class="mono">deployment_plan</text>
+  <text x="718" y="470" class="s">Trust + cost of every bus</text>
+  <text x="718" y="488" class="s">(stale GPS &gt; 60 s excluded,</text>
+  <text x="718" y="506" class="s">busy routes protected).</text>
+  <text x="718" y="528" class="s">Corridors S1–S4 sized</text>
+  <text x="718" y="546" class="s">15 min ahead, 200 / bus.</text>
+  <text x="718" y="568" class="s">Approve / edit / reject.</text>
+
+  <!-- operations -->
+  <rect x="1000" y="300" width="240" height="300" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="1018" y="330" class="h">operations-t</text>
+  <rect x="1018" y="342" width="94" height="22" rx="5" fill="#0ea5e9"/><text x="1026" y="358" class="tag" fill="#fff">TRANSFORM</text>
+  <text x="1018" y="392" class="mono">shuttle_tracking</text>
+  <text x="1018" y="414" class="mono">rebalancer</text>
+  <text x="1018" y="436" class="mono">escalations</text>
+  <text x="1018" y="458" class="mono">recovery</text>
+  <text x="1018" y="492" class="s">ETAs, delays, boardings,</text>
+  <text x="1018" y="510" class="s">passenger info. Alerts.</text>
+  <text x="1018" y="532" class="s">Suggests moving buses.</text>
+  <text x="1018" y="550" class="s">Releases buses after the</text>
+  <text x="1018" y="568" class="s">restore; writes summary.</text>
+
+  <!-- forward between transforms -->
+  <path class="fl" d="M640 410 L698 410"/><text x="646" y="400" class="lab">demand</text>
+  <path class="fl" d="M940 410 L998 410"/><text x="950" y="400" class="lab">plans</text>
+
+  <!-- gateway -->
+  <rect x="1290" y="300" width="230" height="300" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="1308" y="330" class="h">gateway-o</text>
+  <rect x="1308" y="342" width="70" height="22" rx="5" fill="#ec4899"/><text x="1316" y="358" class="tag" fill="#fff">OUTPUT</text>
+  <text x="1384" y="358" class="s">Expose HTTPs</text>
+  <text x="1308" y="392" class="t">FastAPI + WebSocket</text>
+  <text x="1308" y="414" class="mono">/ws  /health</text>
+  <text x="1308" y="448" class="s">Forwards ui-events and</text>
+  <text x="1308" y="466" class="s">pipeline-stats to browsers.</text>
+  <text x="1308" y="488" class="s">Replays latest state for</text>
+  <text x="1308" y="506" class="s">late joiners.</text>
+  <text x="1308" y="528" class="s">Routes browser actions</text>
+  <text x="1308" y="546" class="s">into Kafka.</text>
+
+  <!-- feedback paths (drawn under bands) -->
+  <path class="fb" d="M1360 600 L1360 770 L1150 770 L1150 602"/>
+  <path class="fb" d="M760 602 L760 840 L200 840 L200 722"/>
+  <path class="fb" d="M1080 602 L1080 840 L760 840"/>
+  <path class="fb" d="M1460 600 L1460 910 L140 910 L140 722"/>
+  <path class="fb" d="M1150 770 L850 770 L850 602"/>
+  <!-- ui-events band -->
+  <rect x="400" y="650" width="1120" height="46" rx="10" fill="#1d1d1f"/>
+  <text x="418" y="679" font-size="13" font-weight="700" fill="#ffffff">OUTPUT TOPICS</text>
+  <text x="540" y="679" class="mono" style="fill:#e6e6ea">ui-events · pipeline-stats   (all 11 stages report in/out counts)</text>
+  <path class="fl" d="M520 600 L520 648"/>
+  <path class="fl" d="M820 600 L820 648"/>
+  <path class="fl" d="M1120 600 L1120 648"/>
+  <path class="fl" d="M1405 650 L1405 602"/>
+
+  <!-- feedback: controller-actions -->
+  <rect x="864.0" y="746.0" width="530.0" height="20" rx="4" fill="#f4f8ff"/><text x="870" y="760" class="labr">controller-actions  (1 partition: approvals in order, no bus booked twice)</text>
+
+  <!-- feedback: dispatch + plans to simulator -->
+    <rect x="294.0" y="816.0" width="530.0" height="20" rx="4" fill="#f4f8ff"/><text x="300" y="830" class="labr">dispatch (assign / release) · plans (clock holds at 1× while a plan waits)</text>
+
+  <!-- feedback: demo-control -->
+  <rect x="294.0" y="886.0" width="495.0" height="20" rx="4" fill="#f4f8ff"/><text x="300" y="900" class="labr">demo-control (start, reset, speed, scenario, delay a bus, freeze GPS)</text>
+
+  <!-- browser -->
+  <rect x="1580" y="300" width="230" height="300" rx="12" fill="#faf5ff" stroke="#8b5cf6" stroke-width="1.5"/>
+  <text x="1598" y="330" class="h">Controller dashboard</text>
+  <text x="1598" y="354" class="s">React · TypeScript · Leaflet</text>
+  <text x="1598" y="392" class="t">Draws only; decides</text>
+  <text x="1598" y="412" class="t">nothing.</text>
+  <text x="1598" y="446" class="s">Stations, map, plan review,</text>
+  <text x="1598" y="464" class="s">live operation, summary,</text>
+  <text x="1598" y="482" class="s">live pipeline view (JSON</text>
+  <text x="1598" y="500" class="s">per stage), fleet pool.</text>
+  <text x="1598" y="534" class="s">User: transit controller</text>
+  <text x="1598" y="552" class="s">(bus operator control room)</text>
+  <path class="fl" d="M1520 410 L1578 410"/>
+  <text x="1526" y="400" class="lab">WSS</text>
+  <path class="fb" d="M1578 480 L1522 480"/>
+  <rect x="1518.0" y="486.0" width="54.0" height="20" rx="4" fill="#f4f8ff"/><text x="1524" y="500" class="labr">clicks</text>
+
+  <!-- external -->
+  <rect x="1580" y="160" width="230" height="74" rx="10" fill="#ffffff" stroke="#9a9aa8" stroke-dasharray="5 4"/>
+  <text x="1598" y="190" class="t" font-weight="700">External: Esri map tiles</text>
+  <text x="1598" y="212" class="s">basemap only, no data sent</text>
+  <path class="fl" d="M1695 234 L1695 298"/>
+
+  <!-- legend -->
+  <rect x="1580" y="680" width="230" height="300" rx="10" fill="#ffffff" stroke="#dcdce3"/>
+  <text x="1598" y="708" class="h">Legend</text>
+  <path class="fl" d="M1598 735 L1660 735"/><text x="1670" y="740" class="s">forward data flow</text>
+  <path class="fb" d="M1598 765 L1660 765"/><text x="1670" y="770" class="s">feedback loops</text>
+  <rect x="1598" y="788" width="62" height="20" rx="4" fill="#f2f2f4" stroke="#9a9aa8" stroke-dasharray="4 3"/><text x="1670" y="803" class="s">simulated</text>
+  <rect x="1598" y="818" width="62" height="20" rx="4" fill="#f4f8ff" stroke="#3b82f6"/><text x="1670" y="833" class="s">runs on Condense</text>
+  <rect x="1598" y="848" width="62" height="20" rx="4" fill="#1d1d1f"/><text x="1670" y="863" class="s">Kafka topics</text>
+  <text x="1598" y="900" class="s">Partitions: per-station and</text>
+  <text x="1598" y="918" class="s">per-bus topics 3 (keyed);</text>
+  <text x="1598" y="936" class="s">ordered control topics 1.</text>
+  <text x="1598" y="962" class="s">Retention 30 min (platform).</text>
+
+  <text x="40" y="1040" class="s">Consumer groups: glitch_simulator · glitch_demand · glitch_planner · glitch_operations · glitch_gateway (local test copies use glitch_local-*, so they never share messages).</text>
+  <text x="40" y="1064" class="s">Kafka record timestamps are real time; simulated time travels in the payload, so thresholds (3 min, 15 min, 60 s, 4 min) mean the same at 1×, 10× or 60×.</text>
+  <text x="40" y="1088" class="s">Team Glitch (CFG-S3BJ) · Configure 2026</text>
+</svg>
