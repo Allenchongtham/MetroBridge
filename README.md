@@ -16,7 +16,7 @@ and lets a transit controller approve the dispatch in one click, all as a live s
 
 **Team Glitch** (CFG-S3BJ) · Configure 2026: A Mobility Hackathon · Zeliot Condense × Bosch MPS
 
-[Demo video]([FILL: video link]) · [Architecture](#4-architecture) · [Setup](#9-setup-and-running-the-demo)
+[Demo video]([FILL: video link]) · [Slides]([FILL: slides link]) · [Architecture](#4-architecture) · [Setup](#9-setup-and-running-the-demo)
 
 </div>
 
